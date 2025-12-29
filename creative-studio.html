@@ -1,0 +1,4903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Studio | Logic Lab</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary-color), #4cc9f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* New Tool Card Styles */
+        .tool-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), #4cc9f0);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Preview Containers */
+        .preview-container {
+            width: 100%;
+            height: 150px;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #eee;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .radius-box {
+            width: 100%;
+            height: 120px;
+            background: #4361ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        /* Neumorphism Styles */
+        .neumorph-box {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: #e0e5ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6d7b93;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 8px 8px 16px #b8b9be, -8px -8px 16px #ffffff;
+        }
+
+        .neumorph-box:active {
+            box-shadow: inset 8px 8px 16px #b8b9be, inset -8px -8px 16px #ffffff;
+        }
+
+        /* Button Styles */
+        .button-styles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 10px;
+        }
+
+        .button-style-item {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .button-style-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .button-style-item button:first-child {
+            width: 100%;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            transform: translateZ(0);
+            will-change: transform, box-shadow, background;
+        }
+
+        .copy-button {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .copy-button:hover {
+            background: #e4e6e9;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .copy-button:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        .css-preview {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .css-preview pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .css-preview code {
+            display: block;
+            padding: 10px;
+            background: #2d2d2d;
+            color: #f8f8f2;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Button Effects */
+        .glow-button {
+            background: #4a6bff;
+            color: white;
+            box-shadow: 0 0 10px #4a6bff, 0 0 20px #4a6bff, 0 0 30px #4a6bff;
+        }
+
+        .glow-button:hover {
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px #4a6bff, 0 0 20px #4a6bff, 0 0 30px #4a6bff;
+            }
+            to {
+                box-shadow: 0 0 20px #4a6bff, 0 0 30px #4a6bff, 0 0 40px #4a6bff;
+            }
+        }
+
+        .neon-pulse {
+            background: #ff00ff;
+            color: white;
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #ff00ff;
+            animation: neonPulse 1.5s infinite alternate;
+        }
+
+        @keyframes neonPulse {
+            from {
+                box-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+            }
+            to {
+                box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff;
+            }
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .shine-button {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 50%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(30deg);
+            transition: all 0.6s ease;
+        }
+
+        .shine-button:hover::after {
+            left: 120%;
+        }
+
+        .gradient-hover {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            background-size: 200% auto;
+        }
+
+        .gradient-hover:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+        }
+
+        .frosted-button {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #333;
+            position: relative;
+            z-index: 1;
+        }
+
+        .frosted-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.7);
+            z-index: -1;
+            border-radius: inherit;
+            backdrop-filter: blur(5px);
+        }
+
+        .rainbow-slide {
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+            background-size: 400% 400%;
+            color: white;
+            animation: rainbow 10s ease infinite;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .pop-3d {
+            background: #4CAF50;
+            color: white;
+            transform-style: preserve-3d;
+            transform: perspective(500px) rotateX(0deg);
+            transition: transform 0.3s ease;
+        }
+
+        .pop-3d:hover {
+            transform: perspective(500px) rotateX(10deg) translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .soft-bounce {
+            background: #9c27b0;
+            color: white;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .magic-hover {
+            background: #2196F3;
+            color: white;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .magic-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .magic-hover:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Elegant Buttons */
+        .primary-action {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+        }
+
+        .primary-action:active {
+            transform: translateY(0);
+        }
+
+        .elegant-click {
+            background: white;
+            color: #333;
+            border: 2px solid #e0e0e0;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .elegant-click:hover {
+            border-color: #4361ee;
+            color: #4361ee;
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .elegant-click:active {
+            transform: scale(0.98);
+        }
+
+        .smooth-transition {
+            background: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .smooth-transition:hover {
+            background: #e9ecef;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .golden-touch {
+            background: linear-gradient(45deg, #ffd700, #ffb700);
+            color: #5c3d0b;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 183, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .golden-touch:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 183, 0, 0.4);
+        }
+
+        .golden-touch::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .golden-touch:hover::before {
+            left: 100%;
+        }
+
+        .crystal-press {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crystal-press::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        .crystal-press:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .pulse-glow {
+            background: #4361ee;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.7);
+            animation: pulse 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(67, 97, 238, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(67, 97, 238, 0);
+            }
+        }
+
+        .pulse-glow:hover {
+            transform: translateY(-2px);
+            animation: none;
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        .shadow-slide {
+            background: #fff;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .shadow-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #4361ee, #3a0ca3);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .shadow-slide:hover {
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+        }
+
+        .shadow-slide:hover::before {
+            transform: scaleX(1);
+        }
+
+        .deluxe-btn {
+            background: linear-gradient(45deg, #4a00e0, #8e2de2);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .deluxe-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #8e2de2, #4a00e0);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .deluxe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(74, 0, 224, 0.3);
+        }
+
+        .deluxe-btn:hover::before {
+            opacity: 1;
+        }
+
+        .zen-style {
+            background: transparent;
+            color: #333;
+            border: 2px solid #e0e0e0;
+            padding: 10px 24px;
+            border-radius: 0;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .zen-style::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f8f9fa;
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .zen-style:hover {
+            color: #333;
+            border-color: #333;
+        }
+
+        .zen-style:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .focus-ring {
+            background: #f8f9fa;
+            color: #495057;
+            border: 2px solid #dee2e6;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .focus-ring:focus, .focus-ring:active {
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            background: white;
+        }
+
+        /* Magic Buttons */
+.sparkle-button {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.sparkle-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+    opacity: 0;
+    z-index: -1;
+    transition: all 0.6s ease;
+}
+
+.sparkle-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+}
+
+.sparkle-button:hover::before {
+    opacity: 1;
+    transform: scale(2);
+}
+
+.shimmer-button {
+    background: linear-gradient(45deg, #4cc9f0, #4895ef);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.shimmer-button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 30%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(30deg);
+    transition: all 0.6s ease;
+    z-index: -1;
+}
+
+.shimmer-button:hover::before {
+    left: 130%;
+}
+
+.ripple-button {
+    background: linear-gradient(45deg, #7209b7, #b5179e);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.ripple-button::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 10%, transparent 10.01%) no-repeat 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 1s;
+    z-index: -1;
+}
+
+.ripple-button:active::after {
+    transform: scale(0, 0);
+    opacity: 0.3;
+    transition: 0s;
+}
+
+.rotate-glow-btn {
+    background: linear-gradient(45deg, #f72585, #b5179e);
+    color: white;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.rotate-glow-btn::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #f72585, #b5179e, #4cc9f0, #4895ef);
+    background-size: 400%;
+    z-index: -2;
+    border-radius: 8px;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.rotate-glow-btn:hover {
+    transform: rotate(5deg);
+}
+
+.rotate-glow-btn:hover::before {
+    opacity: 1;
+    animation: glow-rotate 4s linear infinite;
+}
+
+@keyframes glow-rotate {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 400% 50%; }
+}
+
+.trail-light-btn {
+    background: #1a1a2e;
+    color: white;
+    padding: 12px 24px;
+    border: 2px solid #4cc9f0;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.trail-light-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 300%;
+    height: 300%;
+    background: radial-gradient(circle, rgba(76, 201, 240, 0.3) 0%, transparent 70%);
+    transition: transform 0.5s ease;
+    z-index: -1;
+    opacity: 0;
+}
+
+.trail-light-btn:hover {
+    color: white;
+    box-shadow: 0 0 15px rgba(76, 201, 240, 0.5);
+}
+
+.trail-light-btn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+/* Shape Buttons */
+        .pill-button {
+            background: linear-gradient(45deg, #4361ee, #3a0ca3);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .diamond-button {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 500;
+            transform: rotate(45deg);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 20px auto;
+        }
+        .diamond-button span {
+            transform: rotate(-45deg);
+            display: inline-block;
+            width: 100%;
+        }
+
+        .hexagon-button {
+            background: linear-gradient(45deg, #4cc9f0, #4895ef);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+            width: 120px;
+            height: 60px;
+            margin: 10px auto;
+            cursor: pointer;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wave-button {
+            background: linear-gradient(45deg, #7209b7, #b5179e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .wave-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+        .wave-button:hover::before {
+            transform: translateX(100%);
+        }
+
+        .blob-button {
+            background: linear-gradient(45deg, #f72585, #b5179e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 50% 25% 50% 25%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .blob-button:hover {
+            border-radius: 25% 50% 25% 50%;
+        }
+
+        .cut-corner {
+            background: linear-gradient(45deg, #4361ee, #3a0ca3);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 500;
+            clip-path: polygon(0 0, 90% 0, 100% 25%, 100% 75%, 90% 100%, 0 100%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .cut-corner:hover {
+            clip-path: polygon(0 0, 80% 0, 100% 20%, 100% 80%, 80% 100%, 0 100%);
+        }
+
+        .circle-button {
+            background: linear-gradient(45deg, #4cc9f0, #4895ef);
+            color: white;
+            border: none;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 10px auto;
+            transition: all 0.3s ease;
+        }
+        .circle-button:hover {
+            transform: scale(1.1);
+        }
+
+        .bookmark-button {
+            background: linear-gradient(45deg, #f72585, #b5179e);
+            color: white;
+            border: none;
+            padding: 12px 30px 12px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+            clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .bookmark-button::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid #f72585;
+        }
+
+        .pointy-button {
+            background: linear-gradient(45deg, #4cc9f0, #4895ef);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 500;
+            clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .pointy-button:hover {
+            clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
+        }
+
+        .notch-button {
+            background: linear-gradient(45deg, #7209b7, #b5179e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+            cursor: pointer;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 80%, 10px 20%);
+            transition: all 0.3s ease;
+        }
+        .notch-button:hover {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 15px 80%, 15px 20%);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin-left: 10px;
+        }
+
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tool-card h3 {
+            margin-top: 0;
+            margin-bottom: 1.25rem;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .gradient-preview {
+            width: 100%;
+            height: 150px;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+            border: 1px solid #ddd;
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .color-swatch {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-magic"></i>
+                <span>Creative Studio</span>
+            </a>
+            <nav>
+                <ul style="display: flex; gap: 1.5rem; list-style: none;">
+                    <li><a href="index.html" style="color: white; text-decoration: none;">Home</a></li>
+                    <li><a href="logic-lab.html" style="color: white; text-decoration: none;">Logic Lab</a></li>
+                    <li><a href="creative-studio.html" style="color: white; text-decoration: none; font-weight: bold;">Creative Studio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Creative Studio</h1>
+            <p>Unleash your creativity with these design tools</p>
+        </div>
+
+        <div class="tools-grid">
+            <!-- Gradient Generator -->
+            <div class="tool-card">
+                <h3><i class="fas fa-fill-drip"></i> Gradient Generator</h3>
+                <div class="gradient-preview" id="gradient-preview"></div>
+                <div class="form-group">
+                    <label>Color 1</label>
+                    <input type="color" id="color1" value="#4361ee" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Color 2</label>
+                    <input type="color" id="color2" value="#4cc9f0" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Angle: <span id="angle-value">90</span>°</label>
+                    <input type="range" id="angle" min="0" max="360" value="90" class="form-control">
+                </div>
+                <button class="btn" id="copy-gradient">
+                    <i class="far fa-copy"></i> Copy CSS
+                </button>
+            </div>
+
+            <!-- Color Palette -->
+            <div class="tool-card">
+                <h3><i class="fas fa-swatchbook"></i> Color Palette</h3>
+                <div class="color-palette" id="color-palette">
+                    <div class="color-swatch" style="background: #4361ee;"></div>
+                    <div class="color-swatch" style="background: #3f37c9;"></div>
+                    <div class="color-swatch" style="background: #4cc9f0;"></div>
+                    <div class="color-swatch" style="background: #4895ef;"></div>
+                    <div class="color-swatch" style="background: #560bad;"></div>
+                </div>
+                <div class="form-group">
+                    <label>Palette Type</label>
+                    <select id="palette-type" class="form-control">
+                        <option value="analogous">Analogous</option>
+                        <option value="monochromatic">Monochromatic</option>
+                        <option value="triadic">Triadic</option>
+                        <option value="complementary">Complementary</option>
+                    </select>
+                </div>
+                <button class="btn" id="generate-palette">
+                    <i class="fas fa-sync-alt"></i> Generate New
+                </button>
+                <button class="btn btn-outline" id="save-palette">
+                    <i class="fas fa-save"></i> Save
+                </button>
+            </div>
+
+            <!-- Pattern Generator -->
+            <div class="tool-card">
+                <h3><i class="fas fa-vector-square"></i> Pattern Generator</h3>
+                <div class="preview-container" id="pattern-preview">
+                    <div class="pattern-box"></div>
+                </div>
+                <div class="form-group">
+                    <label>Pattern Type</label>
+                    <select id="pattern-type" class="form-control">
+                        <option value="dots">Dots</option>
+                        <option value="grid">Grid</option>
+                        <option value="lines">Lines</option>
+                        <option value="zigzag">Zigzag</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Primary Color</label>
+                    <input type="color" id="pattern-color-1" value="#4361ee" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Secondary Color</label>
+                    <input type="color" id="pattern-color-2" value="#f8f9fa" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Size: <span id="pattern-size-value">20</span>px</label>
+                    <input type="range" id="pattern-size" min="5" max="50" value="20" class="form-control">
+                </div>
+                <button class="btn" id="copy-pattern">
+                    <i class="far fa-copy"></i> Copy CSS
+                </button>
+            </div>
+
+            <!-- Glass Effect Generator -->
+            <div class="tool-card">
+                <h3><i class="fas fa-glass-whiskey"></i> Glass Effect</h3>
+                <div class="preview-container" id="glass-preview" style="background: linear-gradient(45deg, #1a1a2e, #16213e);">
+                    <div class="glass-box">Glass Effect</div>
+                </div>
+                <div class="form-group">
+                    <label>Blur: <span id="glass-blur-value">10</span>px</label>
+                    <input type="range" id="glass-blur" min="0" max="30" value="10" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Opacity: <span id="glass-opacity-value">0.2</span></label>
+                    <input type="range" id="glass-opacity" min="0" max="1" step="0.05" value="0.2" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Border Width: <span id="glass-border-value">1</span>px</label>
+                    <input type="range" id="glass-border" min="0" max="10" value="1" class="form-control">
+                </div>
+                <div class="form-check" style="margin: 1rem 0;">
+                    <input type="checkbox" id="glass-inset" class="form-check-input">
+                    <label class="form-check-label" for="glass-inset">Inset Effect</label>
+                </div>
+                <button class="btn" id="copy-glass">
+                    <i class="far fa-copy"></i> Copy CSS
+                </button>
+            </div>
+
+            <!-- 3D Transform Tool -->
+            <div class="tool-card">
+                <h3><i class="fas fa-cube"></i> 3D Transform</h3>
+                <div class="preview-container" id="transform-preview">
+                    <div class="transform-box">3D Box</div>
+                </div>
+                <div class="form-group">
+                    <label>Rotate X: <span id="rotate-x-value">0</span>°</label>
+                    <input type="range" id="rotate-x" min="0" max="360" value="0" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Rotate Y: <span id="rotate-y-value">0</span>°</label>
+                    <input type="range" id="rotate-y" min="0" max="360" value="0" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Rotate Z: <span id="rotate-z-value">0</span>°</label>
+                    <input type="range" id="rotate-z" min="0" max="360" value="0" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Perspective: <span id="perspective-value">1000</span>px</label>
+                    <input type="range" id="perspective" min="100" max="2000" step="50" value="1000" class="form-control">
+                </div>
+                <button class="btn" id="copy-transform">
+                    <i class="far fa-copy"></i> Copy CSS
+                </button>
+            </div>
+
+            <!-- Box Shadow Generator -->
+            <div class="tool-card">
+                <h3><i class="fas fa-square"></i> Box Shadow</h3>
+                <div class="preview-container" style="background: #f0f2f5;" id="box-shadow-preview">
+                    <div class="shadow-box">Shadow Box</div>
+                </div>
+                <div class="form-group">
+                    <label>Horizontal: <span id="h-offset-value">5</span>px</label>
+                    <input type="range" id="h-offset" min="-50" max="50" value="5" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Vertical: <span id="v-offset-value">5</span>px</label>
+                    <input type="range" id="v-offset" min="-50" max="50" value="5" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Blur: <span id="blur-value">15</span>px</label>
+                    <input type="range" id="blur" min="0" max="50" value="15" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Spread: <span id="spread-value">0</span>px</label>
+                    <input type="range" id="spread" min="-20" max="50" value="0" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Color:</label>
+                    <input type="color" id="shadow-color" value="#000000" class="form-control">
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="inset-shadow" class="form-check-input">
+                    <label class="form-check-label" for="inset-shadow">Inset Shadow</label>
+                </div>
+                <button class="btn" id="copy-box-shadow">
+                    <i class="far fa-copy"></i> Copy CSS
+                </button>
+            </div>
+
+            <!-- Text Shadow Generator -->
+            <div class="tool-card">
+                <h3><i class="fas fa-text-height"></i> Text Shadow</h3>
+                <div class="preview-container" style="display: flex; align-items: center; justify-content: center;" id="text-shadow-preview">
+                    <h2 style="margin: 0;" id="text-shadow-demo">Shadow Text</h2>
+                </div>
+                <div class="form-group">
+                    <label>Horizontal: <span id="text-h-value">2</span>px</label>
+                    <input type="range" id="text-h" min="-20" max="20" value="2" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Vertical: <span id="text-v-value">2</span>px</label>
+                    <input type="range" id="text-v" min="-20" max="20" value="2" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Blur: <span id="text-blur-value">4</span>px</label>
+                    <input type="range" id="text-blur" min="0" max="20" value="4" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Color:</label>
+                    <input type="color" id="text-shadow-color" value="#000000" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Text Color:</label>
+                    <input type="color" id="text-color" value="#333333" class="form-control">
+                </div>
+                <button class="btn" id="copy-text-shadow">
+                    <i class="far fa-copy"></i> Copy CSS
+                </button>
+            </div>
+
+            <!-- Neumorphism Generator -->
+            <div class="tool-card">
+                <h3><i class="fas fa-cube"></i> Neumorphism</h3>
+                <div class="preview-container" style="background: #e0e5ec;" id="neumorph-preview">
+                    <div class="neumorph-box">Click Me</div>
+                </div>
+                <div class="form-group">
+                    <label>Size: <span id="neo-size-value">15</span>px</label>
+                    <input type="range" id="neo-size" min="1" max="30" value="15" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Blur: <span id="neo-blur-value">20</span>px</label>
+                    <input type="range" id="neo-blur" min="5" max="50" value="20" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Distance: <span id="neo-distance-value">10</span>px</label>
+                    <input type="range" id="neo-distance" min="1" max="30" value="10" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Base Color:</label>
+                    <input type="color" id="neo-color" value="#e0e5ec" class="form-control">
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="neo-inset" class="form-check-input">
+                    <label class="form-check-label" for="neo-inset">Inset Effect</label>
+                </div>
+                <button class="btn" id="copy-neomorph">
+                    <i class="far fa-copy"></i> Copy CSS
+                </button>
+            </div>
+
+            <!-- Elegant Buttons -->
+            <div class="tool-card">
+                <h3><i class="fas fa-gem"></i> Elegant Buttons</h3>
+                <p>Professional button styles for modern web applications.</p>
+                <div class="button-styles-container">
+                    <div class="button-style-item">
+                        <button class="primary-action">Primary Action</button>
+                        <button class="copy-button" data-style="primary">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="elegant-click">Elegant Click</button>
+                        <button class="copy-button" data-style="elegant">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="smooth-transition">Smooth Transition</button>
+                        <button class="copy-button" data-style="smooth">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="golden-touch">Golden Touch</button>
+                        <button class="copy-button" data-style="golden">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="crystal-press">Crystal Press</button>
+                        <button class="copy-button" data-style="crystal">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="pulse-glow">Pulse Glow</button>
+                        <button class="copy-button" data-style="pulse">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="shadow-slide">Shadow Slide</button>
+                        <button class="copy-button" data-style="shadow">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="deluxe-btn">Deluxe Button</button>
+                        <button class="copy-button" data-style="deluxe">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="zen-style">Zen Style</button>
+                        <button class="copy-button" data-style="zen">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="focus-ring">Focus Ring</button>
+                        <button class="copy-button" data-style="focus">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button id="copy-elegant-css" class="copy-css-btn">Copy CSS</button>
+                    <pre><code id="elegant-css-code">Click on any button to view its CSS code</code></pre>
+                </div>
+            </div>
+
+            <!-- Shape Buttons Tool -->
+            <div class="tool-card">
+                <h3>Shape Buttons</h3>
+                <p>Unique button shapes created with modern CSS.</p>
+                <div class="button-styles-container">
+                    <div class="button-style-item">
+                        <button class="pill-button">Pill Button</button>
+                        <button class="copy-button" data-style="pill">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="diamond-button">Diamond</button>
+                        <button class="copy-button" data-style="diamond">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="hexagon-button">Hexagon</button>
+                        <button class="copy-button" data-style="hexagon">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="wave-button">Wave</button>
+                        <button class="copy-button" data-style="wave">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="blob-button">Blob</button>
+                        <button class="copy-button" data-style="blob">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="cut-corner">Cut Corner</button>
+                        <button class="copy-button" data-style="cut-corner">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="circle-button">Circle</button>
+                        <button class="copy-button" data-style="circle">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="bookmark-button">Bookmark</button>
+                        <button class="copy-button" data-style="bookmark">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="pointy-button">Pointy</button>
+                        <button class="copy-button" data-style="pointy">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="notch-button">Notch</button>
+                        <button class="copy-button" data-style="notch">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button id="copy-shape-css" class="copy-css-btn">Copy CSS</button>
+                    <pre><code id="shape-css-code">Click on any button to view its CSS code</code></pre>
+                </div>
+            </div>
+
+            <!-- Magic Buttons Tool -->
+            <div class="tool-card">
+                <h3><i class="fas fa-magic"></i> Magic Buttons</h3>
+                <p>Special buttons with magical hover effects.</p>
+                <div class="button-styles-container">
+                    <div class="button-style-item">
+                        <button class="sparkle-button">Sparkle Effect</button>
+                        <button class="copy-button" data-style="sparkle">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="shimmer-button">Shimmer Effect</button>
+                        <button class="copy-button" data-style="shimmer">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="ripple-button">Ripple Effect</button>
+                        <button class="copy-button" data-style="ripple">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="rotate-glow-btn">Rotate Glow</button>
+                        <button class="copy-button" data-style="rotate-glow">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="trail-light-btn">Trail Light</button>
+                        <button class="copy-button" data-style="trail-light">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="bounce-btn">Bounce Effect</button>
+                        <button class="copy-button" data-style="bounce">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="neon-glow-btn">Neon Glow</button>
+                        <button class="copy-button" data-style="neon-glow">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="splash-btn">Color Splash</button>
+                        <button class="copy-button" data-style="splash">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="magnetic-btn">Magnetic</button>
+                        <button class="copy-button" data-style="magnetic">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="glitch-btn" data-text="Glitch Effect">Glitch Effect</button>
+                        <button class="copy-button" data-style="glitch">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="gradient-anim-btn">Animated Gradient</button>
+                        <button class="copy-button" data-style="gradient-anim">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="liquid-morph-btn">Liquid Morph</button>
+                        <button class="copy-button" data-style="liquid-morph">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="flip-3d-btn">3D Flip</button>
+                        <button class="copy-button" data-style="flip-3d">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="sparkle-neon-btn">Sparkle Neon</button>
+                        <button class="copy-button" data-style="sparkle-neon">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="glass-glow-btn">Glass Glow</button>
+                        <button class="copy-button" data-style="glass-glow">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="slide-text-btn">
+                            <span class="slide-text">Slide In Text</span>
+                            <span class="slide-text-hover">Hover Me!</span>
+                        </button>
+                        <button class="copy-button" data-style="slide-text">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button id="copy-magic-css" class="copy-css-btn">Copy CSS</button>
+                    <pre><code id="magic-css-code">Click on any button to view its CSS code</code></pre>
+                </div>
+            </div>
+
+            <!-- Button Styles Generator -->
+            <div class="tool-card">
+                <h3><i class="fas fa-hand-pointer"></i> Button Styles</h3>
+                <div class="button-styles-container">
+                    <div class="button-style-item">
+                        <button class="glow-button">Glow Button</button>
+                        <button class="copy-button" data-style="glow"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="neon-pulse">Neon Pulse</button>
+                        <button class="copy-button" data-style="neon"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="glass-button">Glass Effect</button>
+                        <button class="copy-button" data-style="glass"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="shine-button">Shine Effect</button>
+                        <button class="copy-button" data-style="shine"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="gradient-hover">Gradient Hover</button>
+                        <button class="copy-button" data-style="gradient"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="frosted-button">Frosted Glass</button>
+                        <button class="copy-button" data-style="frosted"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="rainbow-slide">Rainbow Slide</button>
+                        <button class="copy-button" data-style="rainbow"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="pop-3d">3D Pop</button>
+                        <button class="copy-button" data-style="pop3d"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="soft-bounce">Soft Bounce</button>
+                        <button class="copy-button" data-style="bounce"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="button-style-item">
+                        <button class="magic-hover">Magic Hover</button>
+                        <button class="copy-button" data-style="magic"><i class="far fa-copy"></i></button>
+                    </div>
+                </div>
+                <div class="css-preview" id="button-css-preview">
+                    <h4>CSS Code:</h4>
+                    <pre><code id="button-css-code">Click on a button to view its CSS</code></pre>
+                    <button class="btn" id="copy-button-css">
+                        <i class="far fa-copy"></i> Copy CSS
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hover Effects -->
+            <div class="tool-card">
+                <h3><i class="fas fa-magic"></i> Hover Effects</h3>
+                <p>Interactive buttons that showcase different hover effects.</p>
+                <div class="button-styles-container">
+                    <!-- Bounce Effect -->
+                    <div class="button-style-item">
+                        <button class="bounce-btn">Bounce Effect</button>
+                        <button class="copy-button" data-style="bounce">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- Neon Glow -->
+                    <div class="button-style-item">
+                        <button class="neon-btn">Neon Glow</button>
+                        <button class="copy-button" data-style="neon">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- Color Splash -->
+                    <div class="button-style-item">
+                        <button class="splash-btn">Color Splash</button>
+                        <button class="copy-button" data-style="splash">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- Magnetic -->
+                    <div class="button-style-item">
+                        <button class="magnetic-btn">Magnetic</button>
+                        <button class="copy-button" data-style="magnetic">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- Glitch Effect -->
+                    <div class="button-style-item">
+                        <button class="glitch-btn">Glitch Effect</button>
+                        <button class="copy-button" data-style="glitch">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- Animated Gradient -->
+                    <div class="button-style-item">
+                        <button class="gradient-btn">Animated Gradient</button>
+                        <button class="copy-button" data-style="gradient">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- Liquid Morph -->
+                    <div class="button-style-item">
+                        <button class="liquid-btn">Liquid Morph</button>
+                        <button class="copy-button" data-style="liquid">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- 3D Flip -->
+                    <div class="button-style-item">
+                        <button class="flip3d-btn">3D Flip</button>
+                        <button class="copy-button" data-style="flip3d">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- Sparkle Neon -->
+                    <div class="button-style-item">
+                        <button class="sparkle-neon-btn">Sparkle Neon</button>
+                        <button class="copy-button" data-style="sparkle-neon">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- Glass Glow -->
+                    <div class="button-style-item">
+                        <button class="glass-glow-btn">Glass Glow</button>
+                        <button class="copy-button" data-style="glass-glow">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <!-- Slide In Text -->
+                    <div class="button-style-item">
+                        <button class="slide-text-btn">
+                            <span class="slide-text">Slide In Text</span>
+                            <span class="slide-text-hover">Hover Me!</span>
+                        </button>
+                        <button class="copy-button" data-style="slide-text">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <button id="copy-hover-css" class="copy-css-btn">Copy CSS</button>
+                    <pre><code id="hover-css-code">Click on any button to view its CSS code</code></pre>
+                </div>
+            </div>
+
+            <!-- Border Radius Generator -->
+            <div class="tool-card">
+                <h3><i class="fas fa-border-style"></i> Border Radius</h3>
+                <div class="preview-container" style="background: #f0f2f5;" id="border-radius-preview">
+                    <div class="radius-box">Border Radius</div>
+                </div>
+                <div class="form-group">
+                    <label>Top-Left: <span id="top-left-value">10</span>px</label>
+                    <input type="range" id="top-left" min="0" max="100" value="10" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Top-Right: <span id="top-right-value">10</span>px</label>
+                    <input type="range" id="top-right" min="0" max="100" value="10" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Bottom-Right: <span id="bottom-right-value">10</span>px</label>
+                    <input type="range" id="bottom-right" min="0" max="100" value="10" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Bottom-Left: <span id="bottom-left-value">10</span>px</label>
+                    <input type="range" id="bottom-left" min="0" max="100" value="10" class="form-control">
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="same-radius" class="form-check-input" checked>
+                    <label class="form-check-label" for="same-radius">Same radius for all corners</label>
+                </div>
+                <button class="btn" id="copy-border-radius">
+                    <i class="far fa-copy"></i> Copy CSS
+                </button>
+            </div>
+            <!-- Cursor Effects -->
+            <div class="tool-card">
+                <h3><i class="fas fa-mouse-pointer"></i> Cursor Effects</h3>
+                <p>Try out these amazing cursor effects and copy the code for your projects.</p>
+                
+                <div class="preview-container" id="cursor-preview" style="height: 200px; display: flex; align-items: center; justify-content: center; background: #f8f9fa; position: relative; overflow: hidden; cursor: none;">
+                    <div class="cursor-preview-text">Hover over this area to see the cursor effect</div>
+                    <div class="cursor-effect" style="display: none; position: absolute; pointer-events: none; z-index: 9999;"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Cursor Style</label>
+                    <select id="cursor-style" class="form-control">
+                        <option value="default">Default</option>
+                        <option value="magnetic">Magnetic</option>
+                        <option value="trail">Trail Effect</option>
+                        <option value="bubble">Bubble</option>
+                        <option value="emoji">Emoji Cursor</option>
+                        <option value="laser">Laser Pointer</option>
+                        <option value="particles">Particle Trail</option>
+                        <option value="glow">Glow Effect</option>
+                        <option value="magnetic-field">Magnetic Field</option>
+                        <option value="ripple">Ripple Effect</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Cursor Color</label>
+                    <input type="color" id="cursor-color" value="#4361ee" class="form-control">
+                </div>
+                
+                <div class="button-group" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button id="copy-cursor-css" class="btn">
+                        <i class="far fa-copy"></i> Copy CSS
+                    </button>
+                    <button id="copy-cursor-js" class="btn btn-outline">
+                        <i class="far fa-copy"></i> Copy JS
+                    </button>
+                </div>
+                
+                <div class="code-preview" style="margin-top: 15px; display: none;" id="cursor-code-preview">
+                    <pre><code id="cursor-css-code"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gradient Generator
+        const color1 = document.getElementById('color1');
+        const color2 = document.getElementById('color2');
+        const angle = document.getElementById('angle');
+        const angleValue = document.getElementById('angle-value');
+        const gradientPreview = document.getElementById('gradient-preview');
+        const copyGradientBtn = document.getElementById('copy-gradient');
+
+        // Color Palette Elements
+        const colorPalette = document.getElementById('color-palette');
+        const generatePaletteBtn = document.getElementById('generate-palette');
+        const savePaletteBtn = document.getElementById('save-palette');
+        const paletteType = document.getElementById('palette-type');
+
+        // Pattern Generator Elements
+        const patternPreview = document.getElementById('pattern-preview');
+        const patternType = document.getElementById('pattern-type');
+        const patternColor1 = document.getElementById('pattern-color-1');
+        const patternColor2 = document.getElementById('pattern-color-2');
+        const patternSize = document.getElementById('pattern-size');
+        const patternSizeValue = document.getElementById('pattern-size-value');
+        const copyPatternBtn = document.getElementById('copy-pattern');
+
+        // Glass Effect Elements
+        const glassPreview = document.querySelector('.glass-box');
+        const glassBlur = document.getElementById('glass-blur');
+        const glassBlurValue = document.getElementById('glass-blur-value');
+        const glassOpacity = document.getElementById('glass-opacity');
+        const glassOpacityValue = document.getElementById('glass-opacity-value');
+        const glassBorder = document.getElementById('glass-border');
+        const glassBorderValue = document.getElementById('glass-border-value');
+        const glassInset = document.getElementById('glass-inset');
+        const copyGlassBtn = document.getElementById('copy-glass');
+
+        // 3D Transform Elements
+        const transformBox = document.querySelector('.transform-box');
+        const rotateX = document.getElementById('rotate-x');
+        const rotateXValue = document.getElementById('rotate-x-value');
+        const rotateY = document.getElementById('rotate-y');
+        const rotateYValue = document.getElementById('rotate-y-value');
+        const rotateZ = document.getElementById('rotate-z');
+        const rotateZValue = document.getElementById('rotate-z-value');
+        const perspective = document.getElementById('perspective');
+        const perspectiveValue = document.getElementById('perspective-value');
+        const copyTransformBtn = document.getElementById('copy-transform');
+
+        // Box Shadow Elements
+        const shadowBox = document.querySelector('.shadow-box');
+        const hOffset = document.getElementById('h-offset');
+        const hOffsetValue = document.getElementById('h-offset-value');
+        const vOffset = document.getElementById('v-offset');
+        const vOffsetValue = document.getElementById('v-offset-value');
+        const blur = document.getElementById('blur');
+        const blurValue = document.getElementById('blur-value');
+        const spread = document.getElementById('spread');
+        const spreadValue = document.getElementById('spread-value');
+        const shadowColor = document.getElementById('shadow-color');
+        const insetShadow = document.getElementById('inset-shadow');
+        const copyBoxShadowBtn = document.getElementById('copy-box-shadow');
+
+        // Text Shadow Elements
+        const textShadowDemo = document.getElementById('text-shadow-demo');
+        const textH = document.getElementById('text-h');
+        const textHValue = document.getElementById('text-h-value');
+        const textV = document.getElementById('text-v');
+        const textVValue = document.getElementById('text-v-value');
+        const textBlur = document.getElementById('text-blur');
+        const textBlurValue = document.getElementById('text-blur-value');
+        const textShadowColor = document.getElementById('text-shadow-color');
+        const textColor = document.getElementById('text-color');
+        const copyTextShadowBtn = document.getElementById('copy-text-shadow');
+
+        // Neumorphism Elements
+        const neumorphBox = document.querySelector('.neumorph-box');
+        const neoSize = document.getElementById('neo-size');
+        const neoSizeValue = document.getElementById('neo-size-value');
+        const neoBlur = document.getElementById('neo-blur');
+        const neoBlurValue = document.getElementById('neo-blur-value');
+        const neoDistance = document.getElementById('neo-distance');
+        const neoDistanceValue = document.getElementById('neo-distance-value');
+        const neoColor = document.getElementById('neo-color');
+        const neoInset = document.getElementById('neo-inset');
+        const copyNeomorphBtn = document.getElementById('copy-neomorph');
+
+        // Border Radius Elements
+        const radiusBox = document.querySelector('.radius-box');
+        const topLeft = document.getElementById('top-left');
+        const topLeftValue = document.getElementById('top-left-value');
+        const topRight = document.getElementById('top-right');
+        const topRightValue = document.getElementById('top-right-value');
+        const bottomRight = document.getElementById('bottom-right');
+        const bottomRightValue = document.getElementById('bottom-right-value');
+        const bottomLeft = document.getElementById('bottom-left');
+        const bottomLeftValue = document.getElementById('bottom-left-value');
+        const sameRadius = document.getElementById('same-radius');
+        const copyBorderRadiusBtn = document.getElementById('copy-border-radius');
+
+        // Helper Functions
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.right = '20px';
+            notification.style.background = 'rgba(0,0,0,0.8)';
+            notification.style.color = 'white';
+            notification.style.padding = '10px 20px';
+            notification.style.borderRadius = '4px';
+            notification.style.zIndex = '1000';
+            notification.style.animation = 'fadeIn 0.3s, fadeOut 0.3s 2s forwards';
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2500);
+        }
+
+        // Gradient Generator
+        function updateGradient() {
+            const gradient = `linear-gradient(${angle.value}deg, ${color1.value}, ${color2.value})`;
+            gradientPreview.style.background = gradient;
+            angleValue.textContent = angle.value;
+            return gradient;
+        }
+
+        // Color Palette Generator
+        function generateColorPalette() {
+            const type = paletteType.value;
+            let colors = [];
+            
+            // Generate base color
+            const baseHue = Math.floor(Math.random() * 360);
+            
+            switch(type) {
+                case 'analogous':
+                    colors = [
+                        `hsl(${(baseHue - 30 + 360) % 360}, 70%, 60%)`,
+                        `hsl(${(baseHue - 15 + 360) % 360}, 70%, 60%)`,
+                        `hsl(${baseHue}, 70%, 60%)`,
+                        `hsl(${(baseHue + 15) % 360}, 70%, 60%)`,
+                        `hsl(${(baseHue + 30) % 360}, 70%, 60%)`
+                    ];
+                    break;
+                case 'monochromatic':
+                    for (let i = 0; i < 5; i++) {
+                        colors.push(`hsl(${baseHue}, 70%, ${30 + i * 15}%)`);
+                    }
+                    break;
+                case 'triadic':
+                    colors = [
+                        `hsl(${baseHue}, 70%, 60%)`,
+                        `hsl(${(baseHue + 120) % 360}, 70%, 60%)`,
+                        `hsl(${(baseHue + 240) % 360}, 70%, 60%)`,
+                        `hsl(${baseHue}, 70%, 75%)`,
+                        `hsl(${baseHue}, 70%, 45%)`
+                    ];
+                    break;
+                case 'complementary':
+                    colors = [
+                        `hsl(${baseHue}, 70%, 60%)`,
+                        `hsl(${(baseHue + 180) % 360}, 70%, 60%)`,
+                        `hsl(${baseHue}, 70%, 80%)`,
+                        `hsl(${baseHue}, 70%, 40%)`,
+                        `hsl(${(baseHue + 180) % 360}, 70%, 80%)`
+                    ];
+                    break;
+            }
+            
+            const swatches = colorPalette.querySelectorAll('.color-swatch');
+            swatches.forEach((swatch, index) => {
+                swatch.style.background = colors[index];
+                swatch.title = colors[index];
+                swatch.onclick = () => {
+                    navigator.clipboard.writeText(colors[index]);
+                    showNotification(`Copied: ${colors[index]}`);
+                };
+            });
+            
+            return colors;
+        }
+
+        // Pattern Generator
+        function updatePattern() {
+            const type = patternType.value;
+            const size = patternSize.value;
+            const color1 = patternColor1.value;
+            const color2 = patternColor2.value;
+            
+            patternSizeValue.textContent = size;
+            
+            let patternCSS = '';
+            
+            switch(type) {
+                case 'dots':
+                    patternCSS = `
+                        background-color: ${color1};
+                        background-image: radial-gradient(${color2} 1px, transparent 1px);
+                        background-size: ${size}px ${size}px;
+                    `;
+                    break;
+                case 'grid':
+                    patternCSS = `
+                        background-color: ${color1};
+                        background-image: 
+                            linear-gradient(to right, ${color2} 1px, transparent 1px),
+                            linear-gradient(to bottom, ${color2} 1px, transparent 1px);
+                        background-size: ${size}px ${size}px;
+                    `;
+                    break;
+                case 'lines':
+                    patternCSS = `
+                        background: repeating-linear-gradient(
+                            45deg,
+                            ${color1},
+                            ${color1} ${size/2}px,
+                            ${color2} ${size/2}px,
+                            ${color2} ${size}px
+                        );
+                    `;
+                    break;
+                case 'zigzag':
+                    patternCSS = `
+                        background: linear-gradient(135deg, ${color1} 25%, transparent 25%) -${size/2}px 0,
+                                      linear-gradient(225deg, ${color1} 25%, transparent 25%) -${size/2}px 0,
+                                      linear-gradient(315deg, ${color1} 25%, transparent 25%),
+                                      linear-gradient(45deg, ${color1} 25%, transparent 25%);
+                        background-size: ${size}px ${size}px;
+                        background-color: ${color2};
+                    `;
+                    break;
+            }
+            
+            patternPreview.style.cssText = patternCSS;
+            return patternCSS;
+        }
+
+        // Glass Effect Generator
+        function updateGlassEffect() {
+            const blur = glassBlur.value;
+            const opacity = glassOpacity.value;
+            const border = glassBorder.value;
+            const inset = glassInset.checked ? 'inset ' : '';
+            
+            glassBlurValue.textContent = blur;
+            glassOpacityValue.textContent = opacity;
+            glassBorderValue.textContent = border;
+            
+            const glassCSS = `
+                background: rgba(255, 255, 255, ${opacity});
+                backdrop-filter: blur(${blur}px);
+                -webkit-backdrop-filter: blur(${blur}px);
+                border: ${border}px solid rgba(255, 255, 255, 0.2);
+                box-shadow: ${inset}0 8px 32px 0 rgba(31, 38, 135, 0.37);
+                border-radius: 10px;
+                padding: 20px;
+                color: white;
+                text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            `;
+            
+            glassPreview.style.cssText = glassCSS;
+            return glassCSS;
+        }
+
+        // 3D Transform Generator
+        function update3DTransform() {
+            const x = rotateX.value;
+            const y = rotateY.value;
+            const z = rotateZ.value;
+            const p = perspective.value;
+            
+            rotateXValue.textContent = x;
+            rotateYValue.textContent = y;
+            rotateZValue.textContent = z;
+            perspectiveValue.textContent = p;
+            
+            transformBox.style.transform = `perspective(${p}px) rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg)`;
+            
+            return `transform: perspective(${p}px) rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg);`;
+        }
+
+        // Box Shadow Generator
+        function updateBoxShadow() {
+            const h = hOffset.value;
+            const v = vOffset.value;
+            const b = blur.value;
+            const s = spread.value;
+            const color = shadowColor.value;
+            const inset = insetShadow.checked ? 'inset ' : '';
+            
+            hOffsetValue.textContent = h;
+            vOffsetValue.textContent = v;
+            blurValue.textContent = b;
+            spreadValue.textContent = s;
+            
+            const boxShadow = `${inset}${h}px ${v}px ${b}px ${s}px ${color}`;
+            shadowBox.style.boxShadow = boxShadow;
+            return boxShadow;
+        }
+
+        // Text Shadow Generator
+        function updateTextShadow() {
+            const h = textH.value;
+            const v = textV.value;
+            const b = textBlur.value;
+            const color = textShadowColor.value;
+            
+            textHValue.textContent = h;
+            textVValue.textContent = v;
+            textBlurValue.textContent = b;
+            
+            textShadowDemo.style.color = textColor.value;
+            textShadowDemo.style.textShadow = `${h}px ${v}px ${b}px ${color}`;
+            
+            return `text-shadow: ${h}px ${v}px ${b}px ${color};`;
+        }
+
+        // Border Radius Generator
+        function updateBorderRadius() {
+            let tl = topLeft.value;
+            let tr = sameRadius.checked ? tl : topRight.value;
+            let br = sameRadius.checked ? tl : bottomRight.value;
+            let bl = sameRadius.checked ? tl : bottomLeft.value;
+            
+            topLeftValue.textContent = tl;
+            topRightValue.textContent = tr;
+            bottomRightValue.textContent = br;
+            bottomLeftValue.textContent = bl;
+            
+            if (sameRadius.checked) {
+                topRight.value = tl;
+                bottomRight.value = tl;
+                bottomLeft.value = tl;
+                topRightValue.textContent = tl;
+                bottomRightValue.textContent = tl;
+                bottomLeftValue.textContent = tl;
+            }
+            
+            const borderRadius = `${tl}px ${tr}px ${br}px ${bl}px`;
+            radiusBox.style.borderRadius = borderRadius;
+            return `border-radius: ${borderRadius};`;
+        }
+
+        // Event Listeners
+        // Box Shadow
+        [hOffset, vOffset, blur, spread, shadowColor, insetShadow].forEach(el => {
+            el.addEventListener('input', updateBoxShadow);
+        });
+        copyBoxShadowBtn.addEventListener('click', () => {
+            const boxShadow = updateBoxShadow();
+            navigator.clipboard.writeText(`box-shadow: ${boxShadow};`);
+            showNotification('Box shadow CSS copied to clipboard!');
+        });
+
+        // Text Shadow
+        [textH, textV, textBlur, textShadowColor, textColor].forEach(el => {
+            el.addEventListener('input', updateTextShadow);
+        });
+        copyTextShadowBtn.addEventListener('click', () => {
+            const textShadow = updateTextShadow();
+            navigator.clipboard.writeText(textShadow);
+            showNotification('Text shadow CSS copied to clipboard!');
+        });
+
+        // Border Radius
+        [topLeft, topRight, bottomRight, bottomLeft].forEach(el => {
+            el.addEventListener('input', updateBorderRadius);
+        });
+        sameRadius.addEventListener('change', updateBorderRadius);
+        copyBorderRadiusBtn.addEventListener('click', () => {
+            const borderRadius = updateBorderRadius();
+            navigator.clipboard.writeText(borderRadius);
+            showNotification('Border radius CSS copied to clipboard!');
+        });
+
+        // Gradient Generator
+        [color1, color2, angle].forEach(el => el.addEventListener('input', updateGradient));
+        copyGradientBtn.addEventListener('click', () => {
+            const gradient = updateGradient();
+            navigator.clipboard.writeText(`background: ${gradient};`);
+            showNotification('Gradient CSS copied to clipboard!');
+        });
+
+        // Color Palette
+        generatePaletteBtn.addEventListener('click', generateColorPalette);
+        savePaletteBtn.addEventListener('click', () => {
+            const colors = [];
+            document.querySelectorAll('.color-swatch').forEach(swatch => {
+                colors.push(swatch.style.backgroundColor);
+            });
+            localStorage.setItem('savedPalette', JSON.stringify(colors));
+            showNotification('Palette saved!');
+        });
+
+        // Pattern Generator
+        [patternType, patternColor1, patternColor2, patternSize].forEach(el => {
+            el.addEventListener('input', updatePattern);
+        });
+        copyPatternBtn.addEventListener('click', () => {
+            const pattern = updatePattern();
+            navigator.clipboard.writeText(pattern);
+            showNotification('Pattern CSS copied to clipboard!');
+        });
+
+        // Glass Effect
+        [glassBlur, glassOpacity, glassBorder, glassInset].forEach(el => {
+            el.addEventListener('input', updateGlassEffect);
+        });
+        copyGlassBtn.addEventListener('click', () => {
+            const glass = updateGlassEffect();
+            navigator.clipboard.writeText(glass);
+            showNotification('Glass effect CSS copied to clipboard!');
+        });
+
+        // 3D Transform
+        [rotateX, rotateY, rotateZ, perspective].forEach(el => {
+            el.addEventListener('input', update3DTransform);
+        });
+        copyTransformBtn.addEventListener('click', () => {
+            const transform = update3DTransform();
+            navigator.clipboard.writeText(transform);
+            showNotification('3D transform CSS copied to clipboard!');
+        });
+
+        // Neumorphism Generator
+        function updateNeumorphism() {
+            const size = parseInt(neoSize.value);
+            const blur = parseInt(neoBlur.value);
+            const distance = parseInt(neoDistance.value);
+            const color = hexToRgb(neoColor.value);
+            const isInset = neoInset.checked;
+            
+            // Update display values
+            neoSizeValue.textContent = size;
+            neoBlurValue.textContent = blur;
+            neoDistanceValue.textContent = distance;
+            
+            // Calculate light and dark shadows based on base color
+            const lightShadow = `rgba(${color.r + 20}, ${color.g + 20}, ${color.b + 20}, 0.7)`;
+            const darkShadow = `rgba(${color.r - 20}, ${color.g - 20}, ${color.b - 20}, 0.5)`;
+            
+            // Apply styles based on inset/outset
+            if (isInset) {
+                neumorphBox.style.boxShadow = `
+                    inset ${distance}px ${distance}px ${blur}px ${darkShadow}, 
+                    inset -${distance}px -${distance}px ${blur}px ${lightShadow}
+                `;
+            } else {
+                neumorphBox.style.boxShadow = `
+                    ${distance}px ${distance}px ${blur}px ${darkShadow}, 
+                    -${distance}px -${distance}px ${blur}px ${lightShadow}
+                `;
+            }
+            
+            // Update background color and size
+            neumorphBox.style.background = `rgb(${color.r}, ${color.g}, ${color.b})`;
+            neumorphBox.style.width = `${size * 6}px`;
+            neumorphBox.style.height = `${size * 6}px`;
+            neumorphBox.style.borderRadius = `${size / 2}px`;
+            
+            // Return CSS for copying
+            return `
+.neumorph-box {
+    width: ${size * 6}px;
+    height: ${size * 6}px;
+    border-radius: ${size / 2}px;
+    background: rgb(${color.r}, ${color.g}, ${color.b});
+    ${isInset ? 'box-shadow: ' + `
+        inset ${distance}px ${distance}px ${blur}px ${darkShadow}, 
+        inset -${distance}px -${distance}px ${blur}px ${lightShadow};` : 
+    'box-shadow: ' + `
+        ${distance}px ${distance}px ${blur}px ${darkShadow}, 
+        -${distance}px -${distance}px ${blur}px ${lightShadow};`}
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6d7b93;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}`.trim();
+        }
+        
+        // Helper function to convert hex to RGB
+        function hexToRgb(hex) {
+            // Remove # if present
+            hex = hex.replace('#', '');
+            
+            // Parse r, g, b values
+            const r = parseInt(hex.substring(0, 2), 16);
+            const g = parseInt(hex.substring(2, 4), 16);
+            const b = parseInt(hex.substring(4, 6), 16);
+            
+            return { r, g, b };
+        }
+
+        // Initialize all tools
+        function initTools() {
+            updateGradient();
+            generateColorPalette();
+            updatePattern();
+            updateGlassEffect();
+            update3DTransform();
+            updateNeumorphism();
+            
+            // Load saved palette if exists
+            const savedPalette = localStorage.getItem('savedPalette');
+            if (savedPalette) {
+                const colors = JSON.parse(savedPalette);
+                const swatches = document.querySelectorAll('.color-swatch');
+                swatches.forEach((swatch, index) => {
+                    if (colors[index]) {
+                        swatch.style.background = colors[index];
+                    }
+                });
+            }
+        }
+
+        // Cursor Effects
+        const cursorStyleSelect = document.getElementById('cursor-style');
+        const cursorColorInput = document.getElementById('cursor-color');
+        const cursorPreview = document.getElementById('cursor-preview');
+        const cursorEffect = cursorPreview.querySelector('.cursor-effect');
+        let particles = [];
+        let ripples = [];
+        let lastTime = 0;
+        let animationFrameId = null;
+        const cursorCssCode = document.getElementById('cursor-css-code');
+        const cursorCodePreview = document.getElementById('cursor-code-preview');
+        
+        // Cursor effect templates
+        const cursorEffects = {
+            default: {
+                css: `/* Default Cursor */
+#cursor-preview .cursor-default {
+    cursor: default;
+    display: none;
+}`,
+                js: '// No JavaScript needed for default cursor'
+            },
+            laser: {
+                css: `/* Laser Pointer Cursor */
+#cursor-preview .cursor-laser {
+    width: 2px;
+    height: 30px;
+    background: #ff0000;
+    position: absolute;
+    transform-origin: bottom center;
+    pointer-events: none;
+    box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+    border-radius: 50% 50% 2px 2px;
+    opacity: 0.9;
+}`,
+                js: `// Laser pointer effect
+const laser = document.createElement('div');
+laser.className = 'cursor-laser';
+document.getElementById('cursor-preview').appendChild(laser);
+
+function updateLaser(x, y, angle) {
+    laser.style.left = x + 'px';
+    laser.style.top = y + 'px';
+    laser.style.transform = 'rotate(' + angle + 'deg)';
+}`
+            },
+            particles: {
+                css: `/* Particle Trail Cursor */
+#cursor-preview .cursor-particles {
+    pointer-events: none;
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.particle {
+    position: absolute;
+    pointer-events: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    opacity: 0.8;
+}`,
+                js: `// Particle trail effect
+const particles = [];
+const particleCount = 15;
+const preview = document.getElementById('cursor-preview');
+
+// Create particles
+for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.opacity = 0;
+    preview.appendChild(particle);
+    particles.push({
+        element: particle,
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        delay: i * 0.05,
+        time: 0
+    });
+}
+
+let lastX = 0;
+let lastY = 0;
+let lastTime = 0;
+
+function updateParticles(x, y) {
+    const now = Date.now();
+    const dt = now - lastTime;
+    lastTime = now;
+    
+    // Update particles
+    particles.forEach((p, i) => {
+        p.time += dt / 1000;
+        
+        if (p.time > p.delay) {
+            const t = (p.time - p.delay) * 2;
+            const ease = Math.min(t * 2, 1);
+            
+            // Update position with easing
+            p.x += (lastX - p.x) * ease;
+            p.y += (lastY - p.y) * ease;
+            
+            // Add some random movement
+            p.vx += (Math.random() - 0.5) * 0.2;
+            p.vy += (Math.random() - 0.1) * 0.2;
+            
+            // Apply friction
+            p.vx *= 0.9;
+            p.vy *= 0.9;
+            
+            p.x += p.vx;
+            p.y += p.vy;
+            
+            // Update element
+            p.element.style.left = p.x + 'px';
+            p.element.style.top = p.y + 'px';
+            p.element.style.opacity = Math.min(1, 2 - t * 0.5);
+        }
+    });
+    
+    // Update last position with some delay
+    lastX = x;
+    lastY = y;
+}`
+            },
+            glow: {
+                css: `/* Glow Effect Cursor */
+#cursor-preview .cursor-glow {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(5px);
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.1s ease-out, background 0.3s ease;
+}
+
+#cursor-preview .cursor-glow::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: 50%;
+    filter: blur(10px);
+    opacity: 0.7;
+    animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.5); opacity: 0.3; }
+}`,
+                js: '// Glow effect is purely CSS-based'
+            },
+            'magnetic-field': {
+                css: `/* Magnetic Field Cursor */
+#cursor-preview.magnetic-field-active {
+    position: relative;
+    overflow: visible;
+}
+
+.magnetic-item {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    border-radius: 50%;
+    opacity: 0.7;
+    transition: transform 0.3s ease-out, opacity 0.3s ease;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}`,
+                js: `// Magnetic field effect
+const preview = document.getElementById('cursor-preview');
+preview.classList.add('magnetic-field-active');
+
+// Create magnetic items
+const itemCount = 8;
+const items = [];
+const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEEAD'];
+
+for (let i = 0; i < itemCount; i++) {
+    const item = document.createElement('div');
+    item.className = 'magnetic-item';
+    item.style.background = colors[i % colors.length];
+    item.style.left = Math.random() * 100 + '%';
+    item.style.top = Math.random() * 100 + '%';
+    item.style.width = (10 + Math.random() * 20) + 'px';
+    item.style.height = item.style.width;
+    item.style.animation = 'float ' + (3 + Math.random() * 3) + 's ease-in-out infinite';
+    item.style.animationDelay = (Math.random() * 2) + 's';
+    preview.appendChild(item);
+    items.push({
+        element: item,
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0
+    });
+}
+
+let mouseX = 0;
+let mouseY = 0;
+
+function updateMagneticField(x, y) {
+    mouseX = x;
+    mouseY = y;
+    
+    items.forEach(item => {
+        const rect = item.element.getBoundingClientRect();
+        const itemX = rect.left + rect.width / 2 - preview.getBoundingClientRect().left;
+        const itemY = rect.top + rect.height / 2 - preview.getBoundingClientRect().top;
+        
+        const dx = x - itemX;
+        const dy = y - itemY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        
+        // Repel items when cursor gets close
+        if (distance < 100) {
+            const force = (100 - distance) * 0.1;
+            const angle = Math.atan2(dy, dx);
+            
+            item.vx -= Math.cos(angle) * force * 0.1;
+            item.vy -= Math.sin(angle) * force * 0.1;
+        }
+        
+        // Apply friction
+        item.vx *= 0.9;
+        item.vy *= 0.9;
+        
+        // Update position
+        item.x += item.vx;
+        item.y += item.vy;
+        
+        // Apply boundary constraints
+        if (item.x < 0) { item.x = 0; item.vx *= -0.5; }
+        if (item.x > preview.offsetWidth) { item.x = preview.offsetWidth; item.vx *= -0.5; }
+        if (item.y < 0) { item.y = 0; item.vy *= -0.5; }
+        if (item.y > preview.offsetHeight) { item.y = preview.offsetHeight; item.vy *= -0.5; }
+        
+        // Update element position
+        item.element.style.left = (item.x - parseFloat(item.element.style.width) / 2) + 'px';
+        item.element.style.top = (item.y - parseFloat(item.element.style.height) / 2) + 'px';
+    });
+    
+    requestAnimationFrame(() => updateMagneticField(mouseX, mouseY));
+}`
+            },
+            ripple: {
+                css: `/* Ripple Effect Cursor */
+#cursor-preview .cursor-ripple {
+    position: absolute;
+    pointer-events: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    to {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+    }
+}`,
+                js: `// Ripple effect on click
+const preview = document.getElementById('cursor-preview');
+
+function createRipple(x, y, color) {
+    const ripple = document.createElement('div');
+    ripple.className = 'ripple';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    ripple.style.width = '20px';
+    ripple.style.height = '20px';
+    ripple.style.background = color;
+    preview.appendChild(ripple);
+    
+    // Remove ripple after animation
+    setTimeout(() => {
+        ripple.remove();
+    }, 1000);
+}
+
+preview.addEventListener('click', (e) => {
+    if (cursorStyleSelect.value === 'ripple') {
+        createRipple(e.offsetX, e.offsetY, cursorColorInput.value);
+    }
+});`
+            },
+            magnetic: {
+                css: `/* Magnetic Cursor */
+.cursor-magnetic {
+    cursor: none;
+    position: relative;
+    overflow: visible;
+    z-index: 9999;
+}
+
+.cursor-magnetic::after {
+    content: '';
+    position: fixed;
+    width: 24px;
+    height: 24px;
+    border: 2px solid ${cursorColorInput.value};
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+    z-index: 9999;
+    mix-blend-mode: difference;
+}`,
+                js: `// Add this JavaScript for magnetic effect
+document.addEventListener('mousemove', (e) => {
+    const cursor = document.querySelector('.cursor-magnetic');
+    const rect = cursor.getBoundingClientRect();
+    const x = e.clientX - rect.width / 2;
+    const y = e.clientY - rect.height / 2;
+    
+    cursor.style.transform = \`translate(\${x}px, \${y}px)\`;
+    
+    // Magnetic effect on hover
+    const elements = document.querySelectorAll('a, button, .magnetic-item');
+    elements.forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const angle = Math.atan2(y - centerY, x - centerX);
+            const distance = 30; // pixels to pull
+            
+            cursor.style.transform = \`translate(\${x - distance * Math.cos(angle)}px, \${y - distance * Math.sin(angle)}px)\`;
+        });
+    });
+});`
+            },
+            trail: {
+                css: `/* Trail Cursor */
+.cursor-trail {
+    cursor: none;
+    position: relative;
+    overflow: visible;
+    z-index: 9999;
+}
+
+.cursor-trail::after {
+    content: '';
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    background-color: ${cursorColorInput.value};
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease-out;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    opacity: 0.8;
+}
+
+.cursor-trail::before {
+    content: '';
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background-color: ${cursorColorInput.value};
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: all 0.5s ease-out;
+    z-index: 9998;
+    opacity: 0.6;
+    filter: blur(1px);
+}`,
+                js: `// Add this JavaScript for trail effect
+let mouseX = 0;
+let mouseY = 0;
+let delay = 100; // milliseconds
+
+function updateCursor() {
+    const cursor = document.querySelector('.cursor-trail');
+    if (cursor) {
+        const rect = cursor.getBoundingClientRect();
+        const x = mouseX - rect.width / 2;
+        const y = mouseY - rect.height / 2;
+        
+        cursor.style.transform = \`translate(\${x}px, \${y}px)\`;
+    }
+    
+    requestAnimationFrame(updateCursor);
+}
+
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+// Start the animation
+updateCursor();`
+            },
+            bubble: {
+                css: `/* Bubble Cursor */
+.cursor-bubble {
+    cursor: none;
+    position: relative;
+    overflow: visible;
+    z-index: 9999;
+}
+
+.cursor-bubble::after {
+    content: '';
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border: 2px solid ${cursorColorInput.value};
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+    z-index: 9999;
+    opacity: 0.8;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}`,
+                js: `// Add this JavaScript for bubble effect
+document.addEventListener('mousemove', (e) => {
+    const cursor = document.querySelector('.cursor-bubble');
+    if (cursor) {
+        const rect = cursor.getBoundingClientRect();
+        const x = e.clientX - rect.width / 2;
+        const y = e.clientY - rect.height / 2;
+        
+        cursor.style.transform = \`translate(\${x}px, \${y}px) scale(1)\`;
+        cursor.style.opacity = '0.8';
+    }
+});
+
+document.addEventListener('mousedown', () => {
+    const cursor = document.querySelector('.cursor-bubble');
+    if (cursor) {
+        cursor.style.transform = cursor.style.transform.replace('scale(1)', 'scale(0.8)');
+        cursor.style.opacity = '1';
+    }
+});
+
+document.addEventListener('mouseup', () => {
+    const cursor = document.querySelector('.cursor-bubble');
+    if (cursor) {
+        cursor.style.transform = cursor.style.transform.replace('scale(0.8)', 'scale(1)');
+    }
+});`
+            },
+            emoji: {
+                css: `/* Emoji Cursor */
+.cursor-emoji {
+    cursor: none;
+    position: relative;
+    overflow: visible;
+    z-index: 9999;
+}
+
+.cursor-emoji::after {
+    content: '👆';
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(0deg);
+    transition: transform 0.1s ease-out;
+    z-index: 9999;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}`,
+                js: `// Add this JavaScript for emoji cursor
+document.addEventListener('mousemove', (e) => {
+    const cursor = document.querySelector('.cursor-emoji');
+    if (cursor) {
+        const emoji = cursor.querySelector('.emoji') || cursor;
+        const rect = emoji.getBoundingClientRect();
+        const x = e.clientX - rect.width / 2;
+        const y = e.clientY - rect.height / 2;
+        
+        // Add a slight rotation based on movement
+        const rotation = Math.sin(Date.now() * 0.01) * 10; // Subtle wiggle
+        emoji.style.transform = \`translate(\${x}px, \${y}px) rotate(\${rotation}deg)\`;
+    }
+});
+
+// Change emoji on click
+document.addEventListener('mousedown', () => {
+    const cursor = document.querySelector('.cursor-emoji');
+    if (cursor) {
+        cursor.textContent = '👇';
+        cursor.style.transform = 'scale(1.2)';
+    }
+});
+
+document.addEventListener('mouseup', () => {
+    const cursor = document.querySelector('.cursor-emoji');
+    if (cursor) {
+        cursor.textContent = '👆';
+        cursor.style.transform = 'scale(1)';
+    }
+});`
+            }
+        };
+        
+        // Clean up previous effect
+        function cleanupPreviousEffect() {
+            // Stop any running animations
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+            
+            // Remove magnetic items
+            document.querySelectorAll('.magnetic-item').forEach(el => el.remove());
+            
+            // Remove particles
+            document.querySelectorAll('.particle').forEach(el => el.remove());
+            particles = [];
+            
+            // Reset preview class
+            cursorPreview.classList.remove('magnetic-field-active');
+        }
+        
+        // Apply cursor effect
+        function applyCursorEffect() {
+            const style = cursorStyleSelect.value;
+            const color = cursorColorInput.value;
+            
+            // Clean up previous effect
+            cleanupPreviousEffect();
+            
+            // Show/hide cursor effect based on selection
+            if (style === 'default') {
+                cursorEffect.style.display = 'none';
+                cursorPreview.style.cursor = 'default';
+                cursorEffect.className = 'cursor-effect';
+                return;
+            }
+            
+            cursorEffect.style.display = 'block';
+            cursorPreview.style.cursor = 'none';
+            
+            // Remove all cursor classes and add the selected one
+            cursorEffect.className = 'cursor-effect';
+            cursorEffect.classList.add(`cursor-${style}`);
+            
+            // Update cursor styles
+            const styleElement = document.getElementById('cursor-effect-styles') || document.createElement('style');
+            styleElement.id = 'cursor-effect-styles';
+            
+            let css = `
+                #cursor-preview {
+                    position: relative;
+                    overflow: hidden;
+                }
+                #cursor-preview .cursor-effect {
+                    position: absolute;
+                    pointer-events: none;
+                    z-index: 9999;
+                }
+                /* Hide default cursor in preview when custom cursor is active */
+                #cursor-preview.custom-cursor-active {
+                    cursor: none !important;
+                }
+            `;
+            
+            if (style === 'magnetic') {
+                css += `
+                    #cursor-preview .cursor-magnetic::after {
+                        content: '';
+                        position: absolute;
+                        width: 24px;
+                        height: 24px;
+                        border: 2px solid ${color};
+                        border-radius: 50%;
+                        transform: translate(-50%, -50%);
+                        transition: transform 0.1s ease-out;
+                        mix-blend-mode: difference;
+                    }
+                `;
+            } else if (style === 'trail') {
+                css += `
+                    #cursor-preview .cursor-trail::after {
+                        content: '';
+                        position: absolute;
+                        width: 16px;
+                        height: 16px;
+                        background-color: ${color};
+                        border-radius: 50%;
+                        transform: translate(-50%, -50%);
+                        transition: all 0.3s ease-out;
+                        opacity: 0.8;
+                        mix-blend-mode: difference;
+                    }
+                `;
+            } else if (style === 'bubble') {
+                css += `
+                    #cursor-preview .cursor-bubble::after {
+                        content: '';
+                        position: absolute;
+                        width: 40px;
+                        height: 40px;
+                        border: 2px solid ${color};
+                        border-radius: 50%;
+                        transform: translate(-50%, -50%) scale(1);
+                        transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+                        opacity: 0.8;
+                        background: rgba(255, 255, 255, 0.1);
+                        backdrop-filter: blur(2px);
+                        -webkit-backdrop-filter: blur(2px);
+                    }
+                `;
+            } else if (style === 'emoji') {
+                cursorEffect.innerHTML = '👆';
+                css += `
+                    #cursor-preview .cursor-emoji {
+                        font-size: 24px;
+                        transform: translate(-50%, -50%);
+                        transition: transform 0.1s ease-out;
+                    }
+                `;
+            }
+            
+            styleElement.textContent = css;
+            if (!document.getElementById('cursor-effect-styles')) {
+                document.head.appendChild(styleElement);
+            }
+            
+            // Update code preview
+            updateCursorCodePreview(style, color);
+        }
+        
+        // Handle mouse movement in the preview container
+        cursorPreview.addEventListener('mousemove', (e) => {
+            if (cursorStyleSelect.value === 'default') return;
+            
+            const rect = cursorPreview.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            cursorEffect.style.left = x + 'px';
+            cursorEffect.style.top = y + 'px';
+            
+            // Handle different cursor types
+            const style = cursorStyleSelect.value;
+            
+            if (style === 'emoji') {
+                // Handle emoji rotation
+                const rotation = Math.sin(Date.now() * 0.01) * 10;
+                cursorEffect.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+            } else if (style === 'laser') {
+                // Point laser in direction of movement
+                const dx = x - (cursorEffect._lastX || x);
+                const dy = y - (cursorEffect._lastY || y);
+                const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+                cursorEffect.style.transform = `translate(-50%, -50%) rotate(${angle + 90}deg)`;
+                cursorEffect._lastX = x;
+                cursorEffect._lastY = y;
+            } else if (style === 'particles') {
+                updateParticles(x, y);
+            } else if (style === 'magnetic-field') {
+                if (!animationFrameId) {
+                    updateMagneticField(x, y);
+                    animationFrameId = true; // Prevent multiple loops
+                }
+            }
+        });
+        
+        // Handle click effects
+        cursorPreview.addEventListener('mousedown', (e) => {
+            const style = cursorStyleSelect.value;
+            
+            if (style === 'bubble') {
+                cursorEffect.style.transform = 'translate(-50%, -50%) scale(0.8)';
+                cursorEffect.style.opacity = '1';
+            } else if (style === 'emoji') {
+                cursorEffect.textContent = '👇';
+            } else if (style === 'ripple') {
+                createRipple(e.offsetX, e.offsetY, cursorColorInput.value);
+            }
+        });
+        
+        cursorPreview.addEventListener('mouseup', () => {
+            const style = cursorStyleSelect.value;
+            
+            if (style === 'bubble') {
+                cursorEffect.style.transform = 'translate(-50%, -50%) scale(1)';
+            } else if (style === 'emoji') {
+                cursorEffect.textContent = '👆';
+            }
+        });
+        
+        // Reset cursor when leaving preview
+        cursorPreview.addEventListener('mouseleave', () => {
+            cursorPreview.style.cursor = 'default';
+        });
+        
+        cursorPreview.addEventListener('mouseenter', () => {
+            if (cursorStyleSelect.value !== 'default') {
+                cursorPreview.style.cursor = 'none';
+            }
+        });
+        
+        // Update code preview
+        function updateCursorCodePreview(style, color) {
+            let cssCode = cursorEffects[style].css;
+            let jsCode = cursorEffects[style].js;
+            
+            // Replace color placeholders
+            cssCode = cssCode.replace(/\$\{cursorColorInput\.value\}/g, color);
+            
+            cursorCssCode.textContent = cssCode + '\n\n' + jsCode;
+            cursorCodePreview.style.display = 'block';
+            
+            // Highlight the code
+            if (window.hljs) {
+                hljs.highlightElement(cursorCssCode);
+            }
+        }
+        
+        // Event listeners
+        cursorStyleSelect.addEventListener('change', applyCursorEffect);
+        cursorColorInput.addEventListener('input', applyCursorEffect);
+        
+        // Copy CSS button
+        document.getElementById('copy-cursor-css').addEventListener('click', () => {
+            const cssCode = cursorEffects[cursorStyleSelect.value].css;
+            navigator.clipboard.writeText(cssCode)
+                .then(() => showNotification('CSS copied to clipboard!'))
+                .catch(err => console.error('Failed to copy CSS:', err));
+        });
+        
+        // Copy JS button
+        document.getElementById('copy-cursor-js').addEventListener('click', () => {
+            const jsCode = cursorEffects[cursorStyleSelect.value].js;
+            navigator.clipboard.writeText(jsCode)
+                .then(() => showNotification('JavaScript copied to clipboard!'))
+                .catch(err => console.error('Failed to copy JavaScript:', err));
+        });
+        
+        // Initialize
+        applyCursorEffect();
+        
+        // End of JavaScript code
+    </script>
+
+    <style>
+        /* Button Styles */
+        .neon-btn {
+            background: #1a1a2e;
+            color: #00f7ff;
+            padding: 12px 30px;
+            border: 2px solid #00f7ff;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        .neon-btn:hover {
+            background: #00f7ff;
+            color: #1a1a2e;
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.8),
+                        0 0 40px rgba(0, 247, 255, 0.6);
+        }
+
+        .splash-btn {
+            background: #6a11cb;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .splash-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            z-index: -1;
+        }
+        .splash-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .magnetic-btn {
+            background: #4cc9f0;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform;
+        }
+        .magnetic-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .glitch-btn {
+            background: #f72585;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .glitch-btn:hover {
+            animation: glitch 0.3s linear infinite;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .gradient-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ffb3b3);
+            background-size: 200% 200%;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+        .gradient-btn:hover {
+            background-position: right center;
+            transform: scale(1.05);
+        }
+
+        .liquid-btn {
+            background: #4361ee;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.6s;
+        }
+        .liquid-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: 0.6s;
+        }
+        .liquid-btn:hover {
+            border-radius: 20px;
+        }
+        .liquid-btn:hover::before {
+            left: 100%;
+        }
+
+        .flip3d-btn {
+            background: #4cc9f0;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .flip3d-btn:hover {
+            transform: rotateX(20deg) rotateY(20deg);
+        }
+    </style>
+
+    <script>
+        // Elegant Buttons CSS Templates
+        const elegantButtonStyles = {
+            primary: `.primary-action {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+}
+
+.primary-action:active {
+    transform: translateY(0);
+}`,
+            elegant: `.elegant-click {
+    background: white;
+    color: #333;
+    border: 2px solid #e0e0e0;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.elegant-click:hover {
+    border-color: #4361ee;
+    color: #4361ee;
+    background: rgba(67, 97, 238, 0.05);
+}
+
+.elegant-click:active {
+    transform: scale(0.98);
+}`,
+            smooth: `.smooth-transition {
+    background: #f8f9fa;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.smooth-transition:hover {
+    background: #e9ecef;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}`,
+            golden: `.golden-touch {
+    background: linear-gradient(45deg, #ffd700, #ffb700);
+    color: #5c3d0b;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(255, 183, 0, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.golden-touch:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 183, 0, 0.4);
+}
+
+.golden-touch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.golden-touch:hover::before {
+    left: 100%;
+}`,
+            crystal: `.crystal-press {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.crystal-press::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.crystal-press:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}`,
+            pulse: `.pulse-glow {
+    background: #4361ee;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.7);
+    animation: pulse 2s infinite;
+    transition: all 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(67, 97, 238, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0); }
+}
+
+.pulse-glow:hover {
+    transform: translateY(-2px);
+    animation: none;
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+}`,
+            shadow: `.shadow-slide {
+    background: #fff;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    padding: 11px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.shadow-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #4361ee, #3a0ca3);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shadow-slide:hover {
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+}
+
+.shadow-slide:hover::before {
+    transform: scaleX(1);
+}`,
+            deluxe: `.deluxe-btn {
+    background: linear-gradient(45deg, #4a00e0, #8e2de2);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.deluxe-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #8e2de2, #4a00e0);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.deluxe-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(74, 0, 224, 0.3);
+}
+
+.deluxe-btn:hover::before {
+    opacity: 1;
+}`,
+            zen: `.zen-style {
+    background: transparent;
+    color: #333;
+    border: 2px solid #e0e0e0;
+    padding: 10px 24px;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.zen-style::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f8f9fa;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zen-style:hover {
+    color: #333;
+    border-color: #333;
+}
+
+.zen-style:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}`,
+            focus: `.focus-ring {
+    background: #f8f9fa;
+    color: #495057;
+    border: 2px solid #dee2e6;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.focus-ring:focus, .focus-ring:active {
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    background: white;
+}`
+        };
+
+        // Shape Buttons CSS Templates
+        const shapeButtonStyles = {
+            pill: `.pill-button {
+    background: linear-gradient(45deg, #4361ee, #3a0ca3);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}`,
+            diamond: `.diamond-button {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 500;
+    transform: rotate(45deg);
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 20px auto;
+}
+
+.diamond-button span {
+    transform: rotate(-45deg);
+    display: inline-block;
+    width: 100%;
+}`,
+            hexagon: `.hexagon-button {
+    background: linear-gradient(45deg, #4cc9f0, #4895ef);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    width: 120px;
+    height: 60px;
+    margin: 10px auto;
+    cursor: pointer;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}`,
+            wave: `.wave-button {
+    background: linear-gradient(45deg, #7209b7, #b5179e);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.wave-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: 0.5s;
+}
+
+.wave-button:hover::before {
+    transform: translateX(100%);
+}`,
+            blob: `.blob-button {
+    background: linear-gradient(45deg, #f72585, #b5179e);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 50% 25% 50% 25%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.blob-button:hover {
+    border-radius: 25% 50% 25% 50%;
+}`,
+            'cut-corner': `.cut-corner {
+    background: linear-gradient(45deg, #4361ee, #3a0ca3);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 500;
+    clip-path: polygon(0 0, 90% 0, 100% 25%, 100% 75%, 90% 100%, 0 100%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cut-corner:hover {
+    clip-path: polygon(0 0, 80% 0, 100% 20%, 100% 80%, 80% 100%, 0 100%);
+}`,
+            circle: `.circle-button {
+    background: linear-gradient(45deg, #4cc9f0, #4895ef);
+    color: white;
+    border: none;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 10px auto;
+    transition: all 0.3s ease;
+}
+
+.circle-button:hover {
+    transform: scale(1.1);
+}`,
+            bookmark: `.bookmark-button {
+    background: linear-gradient(45deg, #f72585, #b5179e);
+    color: white;
+    border: none;
+    padding: 12px 30px 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.bookmark-button::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 10px solid #f72585;
+}`,
+            pointy: `.pointy-button {
+    background: linear-gradient(45deg, #4cc9f0, #4895ef);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 500;
+    clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pointy-button:hover {
+    clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
+}`,
+            notch: `.notch-button {
+    background: linear-gradient(45deg, #7209b7, #b5179e);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    cursor: pointer;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 80%, 10px 20%);
+    transition: all 0.3s ease;
+}
+
+.notch-button:hover {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 15px 80%, 15px 20%);
+}`
+        };
+
+        // Button Styles CSS Templates
+        const buttonStyles = {
+            glow: `
+.glow-button {
+    background: #4a6bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #4a6bff, 0 0 20px #4a6bff, 0 0 30px #4a6bff;
+}
+
+.glow-button:hover {
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #4a6bff, 0 0 20px #4a6bff, 0 0 30px #4a6bff; }
+    to { box-shadow: 0 0 20px #4a6bff, 0 0 30px #4a6bff, 0 0 40px #4a6bff; }
+}`,
+            neon: `
+.neon-pulse {
+    background: #ff00ff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #ff00ff;
+    animation: neonPulse 1.5s infinite alternate;
+}
+
+@keyframes neonPulse {
+    from { box-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff; }
+    to { box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff; }
+}`,
+            glass: `
+.glass-button {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}`,
+            shine: `
+.shine-button {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.shine-button::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 50%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(30deg);
+    transition: all 0.6s ease;
+}
+
+.shine-button:hover::after {
+    left: 120%;
+}`,
+            gradient: `
+.gradient-hover {
+    background: linear-gradient(45deg, #6a11cb, #2575fc);
+    background-size: 200% auto;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.gradient-hover:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+}`,
+            frosted: `
+.frosted-button {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #333;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.frosted-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: -1;
+    border-radius: inherit;
+    backdrop-filter: blur(5px);
+}`,
+            rainbow: `
+.rainbow-slide {
+    background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+    background-size: 400% 400%;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    animation: rainbow 10s ease infinite;
+}
+
+@keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}`,
+            pop3d: `
+.pop-3d {
+    background: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transform: perspective(500px) rotateX(0deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pop-3d:hover {
+    transform: perspective(500px) rotateX(10deg) translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}`,
+            bounce: `
+.soft-bounce {
+    background: #9c27b0;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}`,
+            magic: `
+.magic-hover {
+    background: #2196F3;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.magic-hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s ease;
+}
+
+.magic-hover:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}`
+        };
+
+        // Button Styles Functionality
+        const buttonCssCode = document.getElementById('button-css-code');
+        const copyButtonCssBtn = document.getElementById('copy-button-css');
+        const copyButtons = document.querySelectorAll('.copy-button');
+        const styleButtons = document.querySelectorAll('.button-style-item button:first-child');
+
+        // Set initial CSS preview
+        buttonCssCode.textContent = 'Click on any button to view its CSS code';
+
+        // Add click event to style buttons
+        styleButtons.forEach((button, index) => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const style = button.className.split(' ')[0];
+                const styleKey = Object.keys(buttonStyles).find(key => 
+                    buttonStyles[key].includes(style)
+                );
+                if (styleKey) {
+                    buttonCssCode.textContent = buttonStyles[styleKey];
+                }
+            });
+        });
+
+        // Add click event to copy buttons
+        copyButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const styleKey = button.getAttribute('data-style');
+                if (buttonStyles[styleKey]) {
+                    navigator.clipboard.writeText(buttonStyles[styleKey]);
+                    showNotification('Button CSS copied to clipboard!');
+                }
+            });
+        });
+
+        // Copy CSS button
+        copyButtonCssBtn.addEventListener('click', () => {
+            if (buttonCssCode.textContent && 
+                !buttonCssCode.textContent.includes('Click on any button')) {
+                navigator.clipboard.writeText(buttonCssCode.textContent);
+                showNotification('CSS code copied to clipboard!');
+            }
+        });
+
+        // Event Listeners for Neumorphism
+        [neoSize, neoBlur, neoDistance, neoColor, neoInset].forEach(el => {
+            el.addEventListener('input', updateNeumorphism);
+        });
+        
+        copyNeomorphBtn.addEventListener('click', () => {
+            const neumorphCSS = updateNeumorphism();
+            navigator.clipboard.writeText(neumorphCSS);
+            showNotification('Neumorphism CSS copied to clipboard!');
+        });
+
+        // Elegant Buttons Functionality
+        const elegantCssCode = document.getElementById('elegant-css-code');
+        const copyElegantCssBtn = document.getElementById('copy-elegant-css');
+        const elegantCopyButtons = document.querySelectorAll('#elegant-buttons-preview ~ .button-styles-container .copy-button');
+        const elegantStyleButtons = document.querySelectorAll('#elegant-buttons-preview ~ .button-styles-container .button-style-item > button:first-child');
+
+        // Set initial CSS preview for elegant buttons
+        elegantCssCode.textContent = 'Click on any button to view its CSS code';
+
+        // Add click event to elegant style buttons
+        elegantStyleButtons.forEach((button, index) => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const style = button.className.split(' ')[0];
+                const styleKey = Object.keys(elegantButtonStyles).find(key => 
+                    elegantButtonStyles[key].includes(style)
+                );
+                if (styleKey) {
+                    elegantCssCode.textContent = elegantButtonStyles[styleKey];
+                }
+            });
+        });
+
+        // Add click event to elegant copy buttons
+        elegantCopyButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const styleKey = button.getAttribute('data-style');
+                if (elegantButtonStyles[styleKey]) {
+                    navigator.clipboard.writeText(elegantButtonStyles[styleKey]);
+                    showNotification('Button CSS copied to clipboard!');
+                }
+            });
+        });
+
+        // Copy CSS button for elegant buttons
+        copyElegantCssBtn.addEventListener('click', () => {
+            if (elegantCssCode.textContent && 
+                !elegantCssCode.textContent.includes('Click on any button')) {
+                navigator.clipboard.writeText(elegantCssCode.textContent);
+                showNotification('CSS code copied to clipboard!');
+            }
+        });
+
+        // Magic Buttons Functionality
+        const magicCssCode = document.getElementById('magic-css-code');
+        const copyMagicCssBtn = document.getElementById('copy-magic-css');
+        
+        // Find the magic buttons container by its heading
+        const magicButtonsSection = Array.from(document.querySelectorAll('.tool-card h3'))
+            .find(h3 => h3.textContent.includes('Magic Buttons'))
+            .closest('.tool-card');
+            
+        const magicCopyButtons = magicButtonsSection.querySelectorAll('.copy-button');
+        const magicStyleButtons = magicButtonsSection.querySelectorAll('.button-style-item > button:first-child');
+
+        // Magic Buttons CSS Templates
+        const magicButtonStyles = {
+            sparkle: `.sparkle-button {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.sparkle-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+    opacity: 0;
+    z-index: -1;
+    transition: all 0.6s ease;
+}
+
+.sparkle-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+}
+
+.sparkle-button:hover::before {
+    opacity: 1;
+    transform: scale(2);
+}`,
+            shimmer: `.shimmer-button {
+    background: linear-gradient(45deg, #4cc9f0, #4895ef);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.shimmer-button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 30%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(30deg);
+    transition: all 0.6s ease;
+    z-index: -1;
+}
+
+.shimmer-button:hover::before {
+    left: 130%;
+}`,
+            ripple: `.ripple-button {
+    background: linear-gradient(45deg, #7209b7, #b5179e);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.ripple-button::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 10%, transparent 10.01%) no-repeat 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 1s;
+    z-index: -1;
+}
+
+.ripple-button:active::after {
+    transform: scale(0, 0);
+    opacity: 0.3;
+    transition: 0s;
+}`,
+            'rotate-glow': `.rotate-glow-btn {
+    background: linear-gradient(45deg, #f72585, #b5179e);
+    color: white;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.rotate-glow-btn::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #f72585, #b5179e, #4cc9f0, #4895ef);
+    background-size: 400%;
+    z-index: -2;
+    border-radius: 8px;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.rotate-glow-btn:hover {
+    transform: rotate(5deg);
+}
+
+.rotate-glow-btn:hover::before {
+    opacity: 1;
+    animation: glow-rotate 4s linear infinite;
+}
+
+@keyframes glow-rotate {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 400% 50%; }
+}`,
+            'trail-light': `.trail-light-btn {
+    background: #1a1a2e;
+    color: white;
+    padding: 12px 24px;
+    border: 2px solid #4cc9f0;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.trail-light-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 300%;
+    height: 300%;
+    background: radial-gradient(circle, rgba(76, 201, 240, 0.3) 0%, transparent 70%);
+    transition: transform 0.5s ease;
+    z-index: -1;
+    opacity: 0;
+}
+
+.trail-light-btn:hover {
+    color: white;
+    box-shadow: 0 0 15px rgba(76, 201, 240, 0.5);
+}
+
+.trail-light-btn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}`,
+            'bounce': `.bounce-btn {
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+    color: #333;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.bounce-btn:hover {
+    animation: bounce 0.8s ease infinite alternate;
+    transform-origin: center bottom;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}`,
+            'neon-glow': `.neon-glow-btn {
+    background: #0e153a;
+    color: #fff;
+    padding: 12px 24px;
+    border: 2px solid #22d1ee;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px #22d1ee, 0 0 10px #22d1ee;
+    box-shadow: 0 0 10px #22d1ee, 0 0 20px rgba(34, 209, 238, 0.5);
+}
+
+.neon-glow-btn:hover {
+    background: #22d1ee;
+    color: #0e153a;
+    text-shadow: none;
+    box-shadow: 0 0 20px #22d1ee, 0 0 40px #22d1ee, 0 0 60px #22d1ee;
+}`,
+            'splash': `.splash-btn {
+    background: #6a11cb;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.splash-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+    z-index: -1;
+    opacity: 0;
+}
+
+.splash-btn:hover {
+    background: #2575fc;
+}
+
+.splash-btn:hover::before {
+    width: 300px;
+    height: 300px;
+    opacity: 1;
+}`,
+            'magnetic': `.magnetic-btn {
+    background: #4a00e0;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.magnetic-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(74, 0, 224, 0.3);
+}
+
+.magnetic-btn:active {
+    transform: scale(0.98);
+}`,
+            'gradient-anim': `.gradient-anim-btn {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ffb3b3, #ff6b6b);
+    background-size: 300% 300%;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+    animation: gradientBG 5s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.gradient-anim-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}`,
+            'liquid-morph': `.liquid-morph-btn {
+    background: linear-gradient(45deg, #00dbde, #fc00ff);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.liquid-morph-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #fc00ff, #00dbde);
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    transform: scale(0.5);
+}
+
+.liquid-morph-btn:hover {
+    transform: scale(1.05);
+    border-radius: 15px;
+}
+
+.liquid-morph-btn:hover::before {
+    opacity: 1;
+    transform: scale(1);
+    border-radius: 15px;
+}`,
+            'flip-3d': `.flip-3d-btn {
+    background: #4a00e0;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flip-3d-btn::before {
+    content: '3D Flip';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #8e2de2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    transform: rotateX(180deg);
+    border-radius: 6px;
+}
+
+.flip-3d-btn:hover {
+    transform: rotateX(180deg);
+}`,
+            'sparkle-neon': `.sparkle-neon-btn {
+    background: #0f0c29;
+    color: #fff;
+    padding: 12px 24px;
+    border: 2px solid #00f7ff;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    text-shadow: 0 0 5px #00f7ff, 0 0 10px #00f7ff;
+    box-shadow: 0 0 10px #00f7ff, 0 0 20px rgba(0, 247, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.sparkle-neon-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 60%);
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.5s ease;
+    z-index: -1;
+}
+
+.sparkle-neon-btn:hover {
+    background: #00f7ff;
+    color: #0f0c29;
+    text-shadow: none;
+    box-shadow: 0 0 20px #00f7ff, 0 0 40px #00f7ff, 0 0 60px #00f7ff;
+}
+
+.sparkle-neon-btn:hover::before {
+    opacity: 0.3;
+    transform: scale(1);
+}`,
+            'glass-glow': `.glass-glow-btn {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 12px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.glass-glow-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01));
+    z-index: -1;
+    transition: all 0.3s ease;
+}
+
+.glass-glow-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    transform: translateY(-2px);
+}
+
+.glass-glow-btn:active {
+    transform: translateY(0);
+}`,
+            'slide-text': `.slide-text-btn {
+    background: #6c5ce7;
+    color: white;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    width: 150px;
+    height: 48px;
+}
+
+.slide-text-btn .slide-text,
+.slide-text-btn .slide-text-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-text-btn .slide-text {
+    background: #6c5ce7;
+    transform: translateY(0);
+}
+
+.slide-text-btn .slide-text-hover {
+    background: #a29bfe;
+    transform: translateY(100%);
+}
+
+.slide-text-btn:hover .slide-text {
+    transform: translateY(-100%);
+}
+
+.slide-text-btn:hover .slide-text-hover {
+    transform: translateY(0);
+}`,
+            'glitch': `.glitch-btn {
+    background: #000;
+    color: #fff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.glitch-btn::before,
+.glitch-btn::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 12px 24px;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.glitch-btn::before {
+    left: 3px;
+    text-shadow: -2px 0 #ff00c1;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch-btn::after {
+    left: -3px;
+    text-shadow: -2px 0 #00fff9;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim-2 2s infinite linear alternate-reverse;
+}
+
+.glitch-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+.glitch-btn:hover::before,
+.glitch-btn:hover::after {
+    opacity: 0.8;
+}
+
+@keyframes glitch-anim-1 {
+    0% { clip: rect(32px, 550px, 90px, 0); }
+    20% { clip: rect(54px, 550px, 66px, 0); }
+    40% { clip: rect(49px, 550px, 29px, 0); }
+    60% { clip: rect(99px, 550px, 98px, 0); }
+    80% { clip: rect(91px, 550px, 85px, 0); }
+    100% { clip: rect(9px, 550px, 98px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip: rect(65px, 550px, 119px, 0); }
+    20% { clip: rect(25px, 550px, 145px, 0); }
+    40% { clip: rect(75px, 550px, 14px, 0); }
+    60% { clip: rect(95px, 550px, 66px, 0); }
+    80% { clip: rect(15px, 550px, 11px, 0); }
+    100% { clip: rect(65px, 550px, 120px, 0); }
+}`
+        };
+
+        // Set initial CSS preview for magic buttons
+        magicCssCode.textContent = 'Click on any button to view its CSS code';
+
+        // Add click event to magic style buttons
+        magicStyleButtons.forEach((button) => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const style = button.className.split(' ')[0];
+                const styleKey = Object.keys(magicButtonStyles).find(key => 
+                    button.className.includes(key)
+                );
+                if (styleKey) {
+                    magicCssCode.textContent = magicButtonStyles[styleKey];
+                }
+            });
+        });
+
+        // Add click event to magic copy buttons
+        magicCopyButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const styleKey = button.getAttribute('data-style');
+                if (magicButtonStyles[styleKey]) {
+                    navigator.clipboard.writeText(magicButtonStyles[styleKey]);
+                    showNotification('Button CSS copied to clipboard!');
+                }
+            });
+        });
+
+        // Copy CSS button for magic buttons
+        copyMagicCssBtn.addEventListener('click', () => {
+            if (magicCssCode.textContent && 
+                !magicCssCode.textContent.includes('Click on any button')) {
+                navigator.clipboard.writeText(magicCssCode.textContent);
+                showNotification('CSS code copied to clipboard!');
+            }
+        });
+
+        // Shape Buttons Functionality
+        const shapeCssCode = document.getElementById('shape-css-code');
+        const copyShapeCssBtn = document.getElementById('copy-shape-css');
+        
+        // Find the shape buttons container by its heading
+        const shapeButtonsSection = Array.from(document.querySelectorAll('.tool-card h3'))
+            .find(h3 => h3.textContent === 'Shape Buttons')
+            .closest('.tool-card');
+            
+        const shapeCopyButtons = shapeButtonsSection.querySelectorAll('.copy-button');
+        const shapeStyleButtons = shapeButtonsSection.querySelectorAll('.button-style-item > button:first-child');
+
+        // Set initial CSS preview for shape buttons
+        shapeCssCode.textContent = 'Click on any button to view its CSS code';
+
+        // Add click event to shape style buttons
+        shapeStyleButtons.forEach((button) => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const style = button.className.split(' ')[0];
+                const styleKey = Object.keys(shapeButtonStyles).find(key => 
+                    shapeButtonStyles[key].includes(style)
+                );
+                if (styleKey) {
+                    shapeCssCode.textContent = shapeButtonStyles[styleKey];
+                }
+            });
+        });
+
+        // Add click event to shape copy buttons
+        shapeCopyButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const style = button.parentNode.querySelector('button:first-child').className.split(' ')[0];
+                const styleKey = Object.keys(shapeButtonStyles).find(key => 
+                    shapeButtonStyles[key].includes(style)
+                );
+                if (styleKey) {
+                    navigator.clipboard.writeText(shapeButtonStyles[styleKey]);
+                    showNotification('Button CSS copied to clipboard!');
+                }
+            });
+        });
+
+        // Copy CSS button for shape buttons
+        copyShapeCssBtn.addEventListener('click', () => {
+            if (shapeCssCode.textContent && 
+                !shapeCssCode.textContent.includes('Click on any button')) {
+                navigator.clipboard.writeText(shapeCssCode.textContent);
+                showNotification('CSS code copied to clipboard!');
+            }
+        });
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initTools);
+    </script>
+    
+    <!-- Removed duplicate variable declarations for magicButtonStyles and shapeButtonStyles -->
+    
+    <style>
+        /* Additional styles can go here */
+    </style>
+</body>
+</html>

@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Tools | Interactive Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --accent-color: #4cc9f0;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+
+        /* Calculator Styles */
+        .calculator {
+            background: linear-gradient(145deg, #f0f2f5, #e3e6ec);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .calculator-display {
+            background: #1a1a2e;
+            color: #fff;
+            font-size: 2rem;
+            padding: 1rem;
+            text-align: right;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            word-wrap: break-word;
+            word-break: break-all;
+            box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .previous-operand {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            min-height: 24px;
+        }
+
+        .current-operand {
+            font-size: 1.8rem;
+        }
+
+        .calculator-keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+        }
+
+
+        .calculator button {
+            border: none;
+            padding: 1rem;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(145deg, #f0f2f5, #e3e6ec);
+            box-shadow: 5px 5px 10px #d1d9e6, -5px -5px 10px #ffffff;
+            transition: var(--transition);
+            color: #333;
+            font-weight: 600;
+        }
+
+        .calculator button:active {
+            transform: scale(0.95);
+            box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+        }
+
+
+        .operator {
+            background: linear-gradient(145deg, #4361ee, #3f37c9) !important;
+            color: white !important;
+        }
+
+        .equals {
+            background: linear-gradient(145deg, #4cc9f0, #4895ef) !important;
+            color: white !important;
+            grid-column: span 2;
+        }
+
+        .all-clear, .delete {
+            background: linear-gradient(145deg, #f72585, #b5179e) !important;
+            color: white !important;
+        }
+
+        /* Graph Section */
+        .graph-container {
+            width: 100%;
+            height: 300px;
+            background: white;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .graph-controls {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+
+        .graph-controls input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* New Math Tools Styles */
+        .input-group {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .input-group input[type="number"],
+        .input-group input[type="text"],
+        .input-group select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            flex: 1;
+            min-width: 60px;
+        }
+
+        .result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid var(--primary-color);
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+
+        /* Matrix Calculator Styles */
+        .matrix-calculator {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .matrix-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .matrix-3x3 .matrix-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .matrix-cell {
+            width: 50px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .matrix-ops {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+
+        .graph-controls button {
+            padding: 0.5rem 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .graph-controls button:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calculator {
+                max-width: 100%;
+            }
+        }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>Math Tools</h1>
+            <p>Interactive mathematical tools for your calculations</p>
+        </div>
+
+        <div class="tools-grid">
+            <!-- Calculator -->
+            <div class="tool-card">
+                <h2><i class="fas fa-calculator"></i> Scientific Calculator</h2>
+                <div class="calculator">
+                    <div class="calculator-display">
+                        <div class="previous-operand" id="previous-operand"></div>
+                        <div class="current-operand" id="current-operand">0</div>
+                    </div>
+                    <div class="calculator-keys">
+                        <button class="all-clear" data-all-clear>AC</button>
+                        <button class="delete" data-delete>DEL</button>
+                        <button class="operator" data-operator="%">%</button>
+                        <button class="operator" data-operator="√">√</button>
+                        
+                        <button data-number>7</button>
+                        <button data-number>8</button>
+                        <button data-number>9</button>
+                        <button class="operator" data-operator="÷">÷</button>
+                        
+                        <button data-number>4</button>
+                        <button data-number>5</button>
+                        <button data-number>6</button>
+                        <button class="operator" data-operator="×">×</button>
+                        
+                        <button data-number>1</button>
+                        <button data-number>2</button>
+                        <button data-number>3</button>
+                        <button class="operator" data-operator="-">-</button>
+                        
+                        <button data-number>0</button>
+                        <button data-number>.</button>
+                        <button class="operator" data-operator="+">+</button>
+                        
+                        <button class="equals" data-equals>=</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graph Plotter -->
+            <div class="tool-card">
+                <h2><i class="fas fa-chart-line"></i> Function Grapher</h2>
+                <p>Enter a function to plot its graph</p>
+                <div class="graph-container">
+                    <canvas id="graph"></canvas>
+                </div>
+                <div class="graph-controls">
+                    <input type="text" id="function-input" placeholder="e.g., Math.sin(x)" value="Math.sin(x)">
+                    <button id="plot-btn">Plot</button>
+                </div>
+            </div>
+
+            <!-- Unit Converter -->
+            <div class="tool-card">
+                <h2><i class="fas fa-exchange-alt"></i> Unit Converter</h2>
+                <div class="converter">
+                    <div class="converter-row">
+                        <input type="number" id="from-value" value="1" class="converter-input">
+                        <select id="from-unit" class="converter-select">
+                            <option value="cm">Centimeters</option>
+                            <option value="m">Meters</option>
+                            <option value="km">Kilometers</option>
+                            <option value="in">Inches</option>
+                            <option value="ft">Feet</option>
+                            <option value="mi">Miles</option>
+                        </select>
+                    </div>
+                    <div class="converter-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="converter-row">
+                        <input type="number" id="to-value" class="converter-input" readonly>
+                        <select id="to-unit" class="converter-select">
+                            <option value="m">Meters</option>
+                            <option value="cm">Centimeters</option>
+                            <option value="km">Kilometers</option>
+                            <option value="in">Inches</option>
+                            <option value="ft">Feet</option>
+                            <option value="mi">Miles</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Math Constants -->
+            <div class="tool-card">
+                <h2><i class="fas fa-infinity"></i> Math Constants</h2>
+                <div class="constants-grid">
+                    <div class="constant-item">
+                        <span class="constant-name">π (Pi)</span>
+                        <span class="constant-value" id="pi">3.14159265359</span>
+                        <button class="copy-constant" data-constant="3.14159265359">Copy</button>
+                    </div>
+                    <div class="constant-item">
+                        <span class="constant-name">e (Euler's Number)</span>
+                        <span class="constant-value" id="e">2.71828182846</span>
+                        <button class="copy-constant" data-constant="2.71828182846">Copy</button>
+                    </div>
+                    <div class="constant-item">
+                        <span class="constant-name">φ (Golden Ratio)</span>
+                        <span class="constant-value" id="phi">1.61803398875</span>
+                        <button class="copy-constant" data-constant="1.61803398875">Copy</button>
+                    </div>
+                    <div class="constant-item">
+                        <span class="constant-name">√2 (Square Root of 2)</span>
+                        <span class="constant-value" id="sqrt2">1.41421356237</span>
+                        <button class="copy-constant" data-constant="1.41421356237">Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quadratic Equation Solver -->
+            <div class="tool-card">
+                <h2><i class="fas fa-square-root-alt"></i> Quadratic Solver</h2>
+                <div class="quadratic-solver">
+                    <p>ax² + bx + c = 0</p>
+                    <div class="input-group">
+                        <input type="number" id="a" placeholder="a" step="any">x² + 
+                        <input type="number" id="b" placeholder="b" step="any">x + 
+                        <input type="number" id="c" placeholder="c" step="any"> = 0
+                    </div>
+                    <button onclick="solveQuadratic()" class="btn">Solve</button>
+                    <div id="quadratic-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- Matrix Calculator -->
+            <div class="tool-card">
+                <h2><i class="fas fa-th"></i> Matrix Calculator</h2>
+                <div class="matrix-calculator">
+                    <div class="matrix-size-selector">
+                        <label>Matrix Size: </label>
+                        <select id="matrix-size" onchange="changeMatrixSize()">
+                            <option value="2">2x2</option>
+                            <option value="3">3x3</option>
+                        </select>
+                    </div>
+                    <div class="matrix-container">
+                        <div id="matrix-a">
+                            <h4>Matrix A</h4>
+                            <div id="matrix-a-grid" class="matrix-grid">
+                                <input type="number" class="matrix-cell">
+                                <input type="number" class="matrix-cell">
+                                <input type="number" class="matrix-cell">
+                                <input type="number" class="matrix-cell">
+                            </div>
+                        </div>
+                        <div class="matrix-ops">
+                            <button onclick="matrixOperation('add')" class="btn">+</button>
+                            <button onclick="matrixOperation('subtract')" class="btn">-</button>
+                            <button onclick="matrixOperation('multiply')" class="btn">×</button>
+                        </div>
+                        <div id="matrix-b">
+                            <h4>Matrix B</h4>
+                            <div id="matrix-b-grid" class="matrix-grid">
+                                <input type="number" class="matrix-cell">
+                                <input type="number" class="matrix-cell">
+                                <input type="number" class="matrix-cell">
+                                <input type="number" class="matrix-cell">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="matrix-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- Number Base Converter -->
+            <div class="tool-card">
+                <h2><i class="fas fa-exchange-alt"></i> Base Converter</h2>
+                <div class="base-converter">
+                    <div class="input-group">
+                        <input type="text" id="number-input" placeholder="Enter number">
+                        <span>from base</span>
+                        <input type="number" id="from-base" min="2" max="36" value="10">
+                    </div>
+                    <div class="input-group">
+                        <span>to base</span>
+                        <select id="to-base">
+                            <option value="2">Binary (2)</option>
+                            <option value="8">Octal (8)</option>
+                            <option value="10" selected>Decimal (10)</option>
+                            <option value="16">Hexadecimal (16)</option>
+                        </select>
+                        <button onclick="convertBase()" class="btn">Convert</button>
+                    </div>
+                    <div id="base-result" class="result"></div>
+                </div>
+            </div>
+
+            <!-- Prime Number Checker -->
+            <div class="tool-card">
+                <h2><i class="fas fa-shield-alt"></i> Prime Checker</h2>
+                <div class="prime-checker">
+                    <div class="input-group">
+                        <input type="number" id="prime-input" placeholder="Enter a number" min="2">
+                        <button onclick="checkPrime()" class="btn">Check</button>
+                    </div>
+                    <div id="prime-result" class="result"></div>
+                    <div id="prime-factors" class="result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Math Tools Functionality
+
+        // Quadratic Equation Solver
+        function solveQuadratic() {
+            const a = parseFloat(document.getElementById('a').value) || 0;
+            const b = parseFloat(document.getElementById('b').value) || 0;
+            const c = parseFloat(document.getElementById('c').value) || 0;
+            
+            if (a === 0) {
+                document.getElementById('quadratic-result').innerHTML = 'Error: "a" cannot be zero';
+                return;
+            }
+            
+            const discriminant = b * b - 4 * a * c;
+            let result = '';
+            
+            if (discriminant > 0) {
+                const x1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+                const x2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+                result = `Two real roots: x₁ = ${x1.toFixed(4)}, x₂ = ${x2.toFixed(4)}`;
+            } else if (discriminant === 0) {
+                const x = -b / (2 * a);
+                result = `One real root (double root): x = ${x.toFixed(4)}`;
+            } else {
+                const realPart = (-b / (2 * a)).toFixed(4);
+                const imaginaryPart = (Math.sqrt(-discriminant) / (2 * a)).toFixed(4);
+                result = `Complex roots: x₁ = ${realPart} + ${imaginaryPart}i, x₂ = ${realPart} - ${imaginaryPart}i`;
+            }
+            
+            document.getElementById('quadratic-result').textContent = result;
+        }
+
+        // Matrix Calculator
+        function changeMatrixSize() {
+            const size = parseInt(document.getElementById('matrix-size').value);
+            const matrixAGrid = document.getElementById('matrix-a-grid');
+            const matrixBGrid = document.getElementById('matrix-b-grid');
+            
+            // Clear existing inputs
+            matrixAGrid.innerHTML = '';
+            matrixBGrid.innerHTML = '';
+            
+            // Add new inputs based on size
+            for (let i = 0; i < size * size; i++) {
+                const inputA = document.createElement('input');
+                const inputB = document.createElement('input');
+                inputA.type = 'number';
+                inputB.type = 'number';
+                inputA.className = 'matrix-cell';
+                inputB.className = 'matrix-cell';
+                matrixAGrid.appendChild(inputA);
+                matrixBGrid.appendChild(inputB);
+            }
+            
+            // Update grid class for styling
+            matrixAGrid.className = matrixBGrid.className = `matrix-grid ${size === 3 ? 'matrix-3x3' : ''}`;
+        }
+
+        
+        function matrixOperation(operation) {
+            const size = parseInt(document.getElementById('matrix-size').value);
+            const matrixA = [];
+            const matrixB = [];
+            const resultDiv = document.getElementById('matrix-result');
+            
+            // Get matrix A values
+            const inputsA = document.querySelectorAll('#matrix-a .matrix-cell');
+            for (let i = 0; i < size; i++) {
+                matrixA[i] = [];
+                for (let j = 0; j < size; j++) {
+                    matrixA[i][j] = parseFloat(inputsA[i * size + j].value) || 0;
+                }
+            }
+            
+            // Get matrix B values
+            const inputsB = document.querySelectorAll('#matrix-b .matrix-cell');
+            for (let i = 0; i < size; i++) {
+                matrixB[i] = [];
+                for (let j = 0; j < size; j++) {
+                    matrixB[i][j] = parseFloat(inputsB[i * size + j].value) || 0;
+                }
+            }
+            
+            // Perform operation
+            let result = [];
+            switch (operation) {
+                case 'add':
+                    result = addMatrices(matrixA, matrixB, size);
+                    break;
+                case 'subtract':
+                    result = subtractMatrices(matrixA, matrixB, size);
+                    break;
+                case 'multiply':
+                    result = multiplyMatrices(matrixA, matrixB, size);
+                    break;
+            }
+            
+            // Display result
+            resultDiv.innerHTML = '<h4>Result:</h4>' + formatMatrix(result);
+        }
+        
+        function addMatrices(a, b, size) {
+            const result = [];
+            for (let i = 0; i < size; i++) {
+                result[i] = [];
+                for (let j = 0; j < size; j++) {
+                    result[i][j] = a[i][j] + b[i][j];
+                }
+            }
+            return result;
+        }
+        
+        function subtractMatrices(a, b, size) {
+            const result = [];
+            for (let i = 0; i < size; i++) {
+                result[i] = [];
+                for (let j = 0; j < size; j++) {
+                    result[i][j] = a[i][j] - b[i][j];
+                }
+            }
+            return result;
+        }
+        
+        function multiplyMatrices(a, b, size) {
+            const result = [];
+            for (let i = 0; i < size; i++) {
+                result[i] = [];
+                for (let j = 0; j < size; j++) {
+                    let sum = 0;
+                    for (let k = 0; k < size; k++) {
+                        sum += a[i][k] * b[k][j];
+                    }
+                    result[i][j] = sum;
+                }
+            }
+            return result;
+        }
+        
+        function formatMatrix(matrix) {
+            return matrix.map(row => `[${row.map(val => val.toFixed(2)).join(', ')}]`).join('<br>');
+        }
+
+        // Base Converter
+        function convertBase() {
+            const numberInput = document.getElementById('number-input').value.trim();
+            const fromBase = parseInt(document.getElementById('from-base').value);
+            const toBase = parseInt(document.getElementById('to-base').value);
+            
+            if (!numberInput) {
+                document.getElementById('base-result').textContent = 'Please enter a number';
+                return;
+            }
+            
+            try {
+                // First convert to decimal
+                const decimal = parseInt(numberInput, fromBase);
+                if (isNaN(decimal)) throw new Error('Invalid number for the selected base');
+                
+                // Then convert to target base
+                const result = decimal.toString(toBase).toUpperCase();
+                document.getElementById('base-result').textContent = 
+                    `${numberInput} (base ${fromBase}) = ${result} (base ${toBase})`;
+            } catch (e) {
+                document.getElementById('base-result').textContent = 'Error: ' + e.message;
+            }
+        }
+
+        // Prime Number Checker
+        function checkPrime() {
+            const num = parseInt(document.getElementById('prime-input').value);
+            const resultDiv = document.getElementById('prime-result');
+            const factorsDiv = document.getElementById('prime-factors');
+            
+            if (isNaN(num) || num < 2) {
+                resultDiv.textContent = 'Please enter a valid number greater than 1';
+                factorsDiv.textContent = '';
+                return;
+            }
+            
+            const factors = [];
+            let isPrime = true;
+            let n = num;
+            
+            // Check for 2 separately
+            while (n % 2 === 0) {
+                factors.push(2);
+                n /= 2;
+                isPrime = false;
+            }
+            
+            // Check for odd divisors up to sqrt(n)
+            for (let i = 3; i <= Math.sqrt(n); i += 2) {
+                while (n % i === 0) {
+                    factors.push(i);
+                    n /= i;
+                    isPrime = false;
+                }
+            }
+            
+            // If n is a prime number greater than 2
+            if (n > 2) {
+                factors.push(n);
+                if (factors.length === 1) {
+                    isPrime = true;
+                }
+            }
+            
+            // Display results
+            if (isPrime) {
+                resultDiv.textContent = `${num} is a prime number.`;
+                factorsDiv.textContent = '';
+            } else {
+                resultDiv.textContent = `${num} is not a prime number.`;
+                factorsDiv.textContent = `Prime factors: ${factors.join(' × ')}`;
+            }
+        }
+
+        // Initialize matrix calculator
+        document.addEventListener('DOMContentLoaded', function() {
+            changeMatrixSize();
+            
+            // Add event listeners for Enter key in various inputs
+            document.getElementById('a').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') solveQuadratic();
+            });
+            document.getElementById('b').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') solveQuadratic();
+            });
+            document.getElementById('c').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') solveQuadratic();
+            });
+            
+            document.getElementById('number-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') convertBase();
+            });
+            
+            document.getElementById('prime-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') checkPrime();
+            });
+        });
+
+        // Calculator Functionality
+        class Calculator {
+            constructor(previousOperandTextElement, currentOperandTextElement) {
+                this.previousOperandTextElement = previousOperandTextElement;
+                this.currentOperandTextElement = currentOperandTextElement;
+                this.clear();
+            }
+
+
+            clear() {
+                this.currentOperand = '0';
+                this.previousOperand = '';
+                this.operation = undefined;
+            }
+
+
+            delete() {
+                this.currentOperand = this.currentOperand.toString().slice(0, -1);
+                if (this.currentOperand === '') {
+                    this.currentOperand = '0';
+                }
+            }
+
+
+            appendNumber(number) {
+                if (number === '.' && this.currentOperand.includes('.')) return;
+                if (this.currentOperand === '0' && number !== '.') {
+                    this.currentOperand = number.toString();
+                } else {
+                    this.currentOperand = this.currentOperand.toString() + number.toString();
+                }
+            }
+
+
+            chooseOperation(operation) {
+                if (this.currentOperand === '') return;
+                if (this.previousOperand !== '') {
+                    this.compute();
+                }
+                this.operation = operation;
+                this.previousOperand = this.currentOperand;
+                this.currentOperand = '0';
+            }
+
+
+            compute() {
+                let computation;
+                const prev = parseFloat(this.previousOperand);
+                const current = parseFloat(this.currentOperand);
+                if (isNaN(prev) || isNaN(current)) return;
+
+                switch (this.operation) {
+                    case '+':
+                        computation = prev + current;
+                        break;
+                    case '-':
+                        computation = prev - current;
+                        break;
+                    case '×':
+                        computation = prev * current;
+                        break;
+                    case '÷':
+                        computation = prev / current;
+                        break;
+                    case '%':
+                        computation = prev % current;
+                        break;
+                    case '√':
+                        computation = Math.sqrt(prev);
+                        break;
+                    default:
+                        return;
+                }
+
+
+                this.currentOperand = computation.toString();
+                this.operation = undefined;
+                this.previousOperand = '';
+            }
+
+
+            getDisplayNumber(number) {
+                const stringNumber = number.toString();
+                const integerDigits = parseFloat(stringNumber.split('.')[0]);
+                const decimalDigits = stringNumber.split('.')[1];
+                let integerDisplay;
+                if (isNaN(integerDigits)) {
+                    integerDisplay = '';
+                } else {
+                    integerDisplay = integerDigits.toLocaleString('en', {
+                        maximumFractionDigits: 0
+                    });
+                }
+                if (decimalDigits != null) {
+                    return `${integerDisplay}.${decimalDigits}`;
+                } else {
+                    return integerDisplay;
+                }
+            }
+
+
+            updateDisplay() {
+                this.currentOperandTextElement.innerText = this.getDisplayNumber(this.currentOperand);
+                if (this.operation != null) {
+                    this.previousOperandTextElement.innerText = 
+                        `${this.getDisplayNumber(this.previousOperand)} ${this.operation}`;
+                } else {
+                    this.previousOperandTextElement.innerText = '';
+                }
+            }
+        }
+
+
+        // Calculator UI Elements
+        const numberButtons = document.querySelectorAll('[data-number]');
+        const operationButtons = document.querySelectorAll('[data-operator]');
+        const equalsButton = document.querySelector('[data-equals]');
+        const deleteButton = document.querySelector('[data-delete]');
+        const allClearButton = document.querySelector('[data-all-clear]');
+        const previousOperandTextElement = document.querySelector('[data-previous-operand]');
+        const currentOperandTextElement = document.querySelector('[data-current-operand]');
+
+        const calculator = new Calculator(previousOperandTextElement, currentOperandTextElement);
+
+        numberButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                calculator.appendNumber(button.innerText);
+                calculator.updateDisplay();
+            });
+        });
+
+        operationButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                calculator.chooseOperation(button.innerText);
+                calculator.updateDisplay();
+            });
+        });
+
+        equalsButton.addEventListener('click', button => {
+            calculator.compute();
+            calculator.updateDisplay();
+        });
+
+        allClearButton.addEventListener('click', button => {
+            calculator.clear();
+            calculator.updateDisplay();
+        });
+
+        deleteButton.addEventListener('click', button => {
+            calculator.delete();
+            calculator.updateDisplay();
+        });
+
+        // Unit Converter
+        const fromValue = document.getElementById('from-value');
+        const fromUnit = document.getElementById('from-unit');
+        const toValue = document.getElementById('to-value');
+        const toUnit = document.getElementById('to-unit');
+
+        // Conversion factors (to meters)
+        const conversionFactors = {
+            cm: 0.01,
+            m: 1,
+            km: 1000,
+            in: 0.0254,
+            ft: 0.3048,
+            mi: 1609.34
+        };
+
+        function convert() {
+            const value = parseFloat(fromValue.value) || 0;
+            const from = fromUnit.value;
+            const to = toUnit.value;
+            
+            // Convert to meters first, then to target unit
+            const meters = value * conversionFactors[from];
+            const result = meters / conversionFactors[to];
+            
+            toValue.value = result.toFixed(6);
+        }
+
+        // Event listeners for unit converter
+        fromValue.addEventListener('input', convert);
+        fromUnit.addEventListener('change', convert);
+        toUnit.addEventListener('change', convert);
+
+        // Copy constants to clipboard
+        document.querySelectorAll('.copy-constant').forEach(button => {
+            button.addEventListener('click', () => {
+                const value = button.getAttribute('data-constant');
+                navigator.clipboard.writeText(value).then(() => {
+                    const originalText = button.textContent;
+                    button.textContent = 'Copied!';
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                    }, 2000);
+                });
+            });
+        });
+
+        // Graph Plotter
+        const graphCanvas = document.getElementById('graph');
+        const ctx = graphCanvas.getContext('2d');
+        const functionInput = document.getElementById('function-input');
+        const plotBtn = document.getElementById('plot-btn');
+
+        // Set canvas size
+        function resizeCanvas() {
+            const container = graphCanvas.parentElement;
+            graphCanvas.width = container.clientWidth;
+            graphCanvas.height = container.clientHeight;
+            drawGrid();
+            plotFunction();
+        }
+
+
+        // Draw grid
+        function drawGrid() {
+            const width = graphCanvas.width;
+            const height = graphCanvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const scale = 40; // pixels per unit
+
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw grid lines
+            ctx.strokeStyle = '#eee';
+            ctx.lineWidth = 1;
+
+            
+            // Vertical lines
+            for (let x = 0; x < width; x += scale) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+            }
+            
+            // Horizontal lines
+            for (let y = 0; y < height; y += scale) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            
+            // X axis
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+            
+            // Y axis
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+            
+            // Draw axis labels
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            
+            // X axis labels
+            for (let x = -10; x <= 10; x++) {
+                if (x === 0) continue;
+                const xPos = centerX + x * scale;
+                ctx.fillText(x, xPos, centerY + 15);
+            }
+            
+            // Y axis labels
+            ctx.textAlign = 'right';
+            for (let y = -5; y <= 5; y++) {
+                if (y === 0) continue;
+                const yPos = centerY - y * scale;
+                ctx.fillText(y, centerX - 10, yPos + 4);
+            }
+        }
+
+        // Plot function
+        function plotFunction() {
+            const width = graphCanvas.width;
+            const height = graphCanvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const scale = 40; // pixels per unit
+            
+            try {
+                const func = new Function('x', `return ${functionInput.value}`);
+                
+                ctx.strokeStyle = '#ff6b6b';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                
+                let isFirstPoint = true;
+                
+                for (let x = 0; x < width; x++) {
+                    const xVal = (x - centerX) / scale;
+                    let yVal;
+                    
+                    try {
+                        yVal = func(xVal);
+                        const y = centerY - yVal * scale;
+                        
+                        if (isNaN(yVal) || !isFinite(yVal)) {
+                            isFirstPoint = true;
+                            continue;
+                        }
+                        
+                        if (isFirstPoint) {
+                            ctx.moveTo(x, y);
+                            isFirstPoint = false;
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+                    } catch (e) {
+                        isFirstPoint = true;
+                    }
+                }
+                
+                ctx.stroke();
+            } catch (e) {
+                console.error('Error plotting function:', e);
+            }
+        }
+
+        // Event listeners for graph plotter
+        plotBtn.addEventListener('click', () => {
+            drawGrid();
+            plotFunction();
+        });
+
+        // Initial setup
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            convert(); // Initialize unit converter
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+    </script>
+</body>
+</html>

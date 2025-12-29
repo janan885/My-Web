@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Tools</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --white: #ffffff;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            border: 1px solid #e9ecef;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .tool-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .tool-body {
+            padding: 20px;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(74, 111, 165, 0.25);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .result-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 4px 4px 0;
+            display: none;
+        }
+
+        .category-title {
+            position: relative;
+            padding-bottom: 10px;
+            margin: 40px 0 20px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .tool-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <header class="text-center mb-5">
+            <h1 class="display-4"><i class="fas fa-flask me-2"></i>Science Tools</h1>
+            <p class="lead text-muted">A collection of useful scientific calculators and tools</p>
+        </header>
+
+        <!-- Physics Section -->
+        <h2 class="category-title"><i class="fas fa-atom me-2"></i>Physics</h2>
+        <div class="row g-4">
+            <!-- Force Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-weight-hanging me-2"></i>Force Calculator</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label for="mass" class="form-label">Mass (kg)</label>
+                            <input type="number" class="form-control" id="mass" placeholder="Enter mass">
+                        </div>
+                        <div class="mb-3">
+                            <label for="acceleration" class="form-label">Acceleration (m/s²)</label>
+                            <input type="number" class="form-control" id="acceleration" placeholder="Enter acceleration">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculateForce()">
+                            <i class="fas fa-calculator me-2"></i>Calculate Force
+                        </button>
+                        <div class="result-box" id="forceResult">
+                            <strong>Force:</strong> <span id="forceValue">0</span> N
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kinetic Energy -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-bolt me-2"></i>Kinetic Energy</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label for="keMass" class="form-label">Mass (kg)</label>
+                            <input type="number" class="form-control" id="keMass" placeholder="Enter mass">
+                        </div>
+                        <div class="mb-3">
+                            <label for="velocity" class="form-label">Velocity (m/s)</label>
+                            <input type="number" class="form-control" id="velocity" placeholder="Enter velocity">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculateKE()">
+                            <i class="fas fa-bolt me-2"></i>Calculate Energy
+                        </button>
+                        <div class="result-box" id="keResult">
+                            <strong>Kinetic Energy:</strong> <span id="keValue">0</span> J
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohm's Law -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-bolt me-2"></i>Ohm's Law</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label class="form-label">Calculate</label>
+                            <select class="form-select mb-3" id="ohmsLawType" onchange="updateOhmsLawInputs()">
+                                <option value="voltage">Voltage (V)</option>
+                                <option value="current">Current (I)</option>
+                                <option value="resistance">Resistance (R)</option>
+                            </select>
+                        </div>
+                        <div id="ohmsLawInputs"></div>
+                        <button class="btn btn-primary w-100" onclick="calculateOhmsLaw()">
+                            <i class="fas fa-calculator me-2"></i>Calculate
+                        </button>
+                        <div class="result-box" id="ohmsLawResult">
+                            <strong>Result:</strong> <span id="ohmsLawValue"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chemistry Section -->
+        <h2 class="category-title mt-5"><i class="fas fa-flask me-2"></i>Chemistry</h2>
+        <div class="row g-4">
+            <!-- Molar Mass Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-atom me-2"></i>Molar Mass</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label for="formula" class="form-label">Chemical Formula</label>
+                            <input type="text" class="form-control" id="formula" placeholder="e.g., H2O">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculateMolarMass()">
+                            <i class="fas fa-calculator me-2"></i>Calculate Molar Mass
+                        </button>
+                        <div class="result-box" id="molarMassResult">
+                            <strong>Molar Mass:</strong> <span id="molarMassValue">0</span> g/mol
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- pH Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-vial me-2"></i>pH Calculator</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label for="hConcentration" class="form-label">H⁺ Concentration (M)</label>
+                            <input type="number" class="form-control" id="hConcentration" placeholder="Enter concentration">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculatePH()">
+                            <i class="fas fa-calculator me-2"></i>Calculate pH
+                        </button>
+                        <div class="result-box" id="phResult">
+                            <strong>pH:</strong> <span id="phValue"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dilution Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-flask me-2"></i>Dilution</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label for="c1" class="form-label">Initial Concentration (M)</label>
+                            <input type="number" class="form-control" id="c1" placeholder="C₁">
+                        </div>
+                        <div class="mb-3">
+                            <label for="v1" class="form-label">Initial Volume (L)</label>
+                            <input type="number" class="form-control" id="v1" placeholder="V₁">
+                        </div>
+                        <div class="mb-3">
+                            <label for="v2" class="form-label">Final Volume (L)</label>
+                            <input type="number" class="form-control" id="v2" placeholder="V₂">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculateDilution()">
+                            <i class="fas fa-calculator me-2"></i>Calculate
+                        </button>
+                        <div class="result-box" id="dilutionResult">
+                            <strong>Final Concentration:</strong> <span id="finalConc">0</span> M
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biology Section -->
+        <h2 class="category-title"><i class="fas fa-dna me-2"></i>Biology</h2>
+        <div class="row g-4">
+            <!-- BMI Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-weight-scale me-2"></i>BMI Calculator</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label class="form-label">Weight (kg)</label>
+                            <input type="number" class="form-control" id="weight" placeholder="Enter weight">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Height (cm)</label>
+                            <input type="number" class="form-control" id="height" placeholder="Enter height">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculateBMI()">
+                            <i class="fas fa-calculator me-2"></i>Calculate BMI
+                        </button>
+                        <div class="result-box" id="bmiResult">
+                            <strong>BMI:</strong> <span id="bmiValue">0</span>
+                            <div id="bmiCategory" class="mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calorie Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-fire me-2"></i>Calorie Calculator</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label class="form-label">Age</label>
+                            <input type="number" class="form-control" id="age" placeholder="Enter age">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Gender</label>
+                            <select class="form-select" id="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Weight (kg)</label>
+                            <input type="number" class="form-control" id="calWeight" placeholder="Enter weight">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Height (cm)</label>
+                            <input type="number" class="form-control" id="calHeight" placeholder="Enter height">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Activity Level</label>
+                            <select class="form-select" id="activity">
+                                <option value="1.2">Sedentary (little or no exercise)</option>
+                                <option value="1.375">Lightly active (light exercise 1-3 days/week)</option>
+                                <option value="1.55">Moderately active (moderate exercise 3-5 days/week)</option>
+                                <option value="1.725">Very active (hard exercise 6-7 days/week)</option>
+                                <option value="1.9">Extra active (very hard exercise & physical job)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculateCalories()">
+                            <i class="fas fa-calculator me-2"></i>Calculate Calories
+                        </button>
+                        <div class="result-box" id="calorieResult">
+                            <strong>Daily Calorie Needs:</strong>
+                            <div>Maintenance: <span id="maintenanceCalories">0</span> kcal</div>
+                            <div>Mild weight loss (0.25kg/week): <span id="mildLoss">0</span> kcal</div>
+                            <div>Weight loss (0.5kg/week): <span id="weightLoss">0</span> kcal</div>
+                            <div>Extreme weight loss (1kg/week): <span id="extremeLoss">0</span> kcal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DNA Base Counter -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-dna me-2"></i>DNA Base Counter</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label class="form-label">DNA Sequence</label>
+                            <textarea class="form-control" id="dnaSequence" rows="4" placeholder="Enter DNA sequence (A, T, C, G)"></textarea>
+                            <div class="form-text">Enter only A, T, C, G characters (case insensitive)</div>
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="countBases()">
+                            <i class="fas fa-dna me-2"></i>Count Bases
+                        </button>
+                        <div class="result-box" id="dnaResult">
+                            <strong>Base Count:</strong>
+                            <div>A: <span id="aCount">0</span></div>
+                            <div>T: <span id="tCount">0</span></div>
+                            <div>C: <span id="cCount">0</span></div>
+                            <div>G: <span id="gCount">0</span></div>
+                            <div class="mt-2">GC Content: <span id="gcContent">0</span>%</div>
+                            <div>Total Length: <span id="dnaLength">0</span> bases</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Physics Section -->
+        <h2 class="category-title"><i class="fas fa-atom me-2"></i>Advanced Physics</h2>
+        
+        <!-- Gravity Lab -->
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-globe me-2"></i>Gravity Lab</h3>
+                    </div>
+                    <div class="tool-body">
+                        <p class="text-muted">Click and drag to create planets. Adjust mass with the slider. See how gravity affects their motion!</p>
+                        <div class="mb-3">
+                            <label for="planetMass" class="form-label">Planet Mass: <span id="massValue">50</span></label>
+                            <input type="range" class="form-range" id="planetMass" min="10" max="100" value="50">
+                        </div>
+                        <div class="gravity-canvas-container" style="position: relative; width: 100%; height: 400px; border: 1px solid #ddd; border-radius: 4px; overflow: hidden;">
+                            <canvas id="gravityCanvas" style="background-color: #000; width: 100%; height: 100%;"></canvas>
+                            <div id="gravityControls" class="position-absolute top-0 end-0 p-2">
+                                <button id="resetGravity" class="btn btn-sm btn-outline-light me-2"><i class="fas fa-redo"></i> Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            <!-- Pendulum Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-clock me-2"></i>Pendulum</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label class="form-label">Length (m)</label>
+                            <input type="number" class="form-control" id="pendulumLength" placeholder="Enter length">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Gravity (m/s²)</label>
+                            <select class="form-select" id="gravity">
+                                <option value="9.81">Earth (9.81 m/s²)</option>
+                                <option value="1.62">Moon (1.62 m/s²)</option>
+                                <option value="3.71">Mars (3.71 m/s²)</option>
+                                <option value="24.79">Jupiter (24.79 m/s²)</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="customGravityContainer" style="display: none;">
+                            <label class="form-label">Custom Gravity (m/s²)</label>
+                            <input type="number" class="form-control" id="customGravity" placeholder="Enter gravity">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculatePendulum()">
+                            <i class="fas fa-calculator me-2"></i>Calculate
+                        </button>
+                        <div class="result-box" id="pendulumResult">
+                            <strong>Period:</strong> <span id="period">0</span> seconds<br>
+                            <strong>Frequency:</strong> <span id="frequency">0</span> Hz
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gravitational Potential Energy -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-mountain me-2"></i>Gravitational PE</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label class="form-label">Mass (kg)</label>
+                            <input type="number" class="form-control" id="gpeMass" placeholder="Enter mass">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Height (m)</label>
+                            <input type="number" class="form-control" id="heightGPE" placeholder="Enter height">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Gravity (m/s²)</label>
+                            <select class="form-select" id="gpeGravity">
+                                <option value="9.81">Earth (9.81 m/s²)</option>
+                                <option value="1.62">Moon (1.62 m/s²)</option>
+                                <option value="3.71">Mars (3.71 m/s²)</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="customGpeGravityContainer" style="display: none;">
+                            <label class="form-label">Custom Gravity (m/s²)</label>
+                            <input type="number" class="form-control" id="customGpeGravity" placeholder="Enter gravity">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculateGPE()">
+                            <i class="fas fa-calculator me-2"></i>Calculate GPE
+                        </button>
+                        <div class="result-box" id="gpeResult">
+                            <strong>Gravitational Potential Energy:</strong> <span id="gpeValue">0</span> J
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projectile Motion -->
+            <div class="col-md-6 col-lg-4">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-paper-plane me-2"></i>Projectile Motion</h3>
+                    </div>
+                    <div class="tool-body">
+                        <div class="mb-3">
+                            <label class="form-label">Initial Velocity (m/s)</label>
+                            <input type="number" class="form-control" id="initialVelocity" placeholder="Enter velocity">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Launch Angle (degrees)</label>
+                            <input type="number" class="form-control" id="launchAngle" placeholder="Enter angle">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Initial Height (m)</label>
+                            <input type="number" class="form-control" id="initialHeight" value="0" placeholder="Enter height">
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculateProjectile()">
+                            <i class="fas fa-calculator me-2"></i>Calculate
+                        </button>
+                        <div class="result-box" id="projectileResult">
+                            <strong>Results:</strong>
+                            <div>Max Height: <span id="maxHeight">0</span> m</div>
+                            <div>Range: <span id="range">0</span> m</div>
+                            <div>Time of Flight: <span id="timeOfFlight">0</span> s</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Gravity Simulation
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('gravityCanvas');
+            const ctx = canvas.getContext('2d');
+            const resetBtn = document.getElementById('resetGravity');
+            const massSlider = document.getElementById('planetMass');
+            const massValue = document.getElementById('massValue');
+            
+            // Set canvas size
+            function resizeCanvas() {
+                const container = canvas.parentElement;
+                canvas.width = container.clientWidth;
+                canvas.height = container.clientHeight;
+            }
+            
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            
+            // Physics constants
+            const G = 6.67430e-11; // Gravitational constant
+            const scale = 1e9; // Scale factor for better visualization
+            
+            // Simulation state
+            let planets = [];
+            let isDragging = false;
+            let currentPlanet = null;
+            let animationId = null;
+            
+            // Planet class
+            class Planet {
+                constructor(x, y, mass, vx = 0, vy = 0) {
+                    this.x = x;
+                    this.y = y;
+                    this.mass = mass;
+                    this.vx = vx;
+                    this.vy = vy;
+                    this.radius = Math.cbrt(mass) * 0.5; // Simple size based on mass
+                    this.color = this.getRandomColor();
+                    this.trail = [];
+                    this.maxTrail = 20;
+                }
+                
+                getRandomColor() {
+                    const colors = ['#4cc9f0', '#4895ef', '#4361ee', '#3f37c9', '#3a0ca3', '#7209b7', '#b5179e', '#f72585'];
+                    return colors[Math.floor(Math.random() * colors.length)];
+                }
+                
+                update(planets) {
+                    // Update position based on velocity
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    
+                    // Add current position to trail
+                    this.trail.push({x: this.x, y: this.y});
+                    if (this.trail.length > this.maxTrail) {
+                        this.trail.shift();
+                    }
+                    
+                    // Apply gravity from other planets
+                    for (const other of planets) {
+                        if (other === this) continue;
+                        
+                        const dx = other.x - this.x;
+                        const dy = other.y - this.y;
+                        const distSq = dx * dx + dy * dy;
+                        const dist = Math.sqrt(distSq);
+                        
+                        // Collision detection (simple)
+                        if (dist < this.radius + other.radius) {
+                            // Skip gravity calculation if planets are too close
+                            continue;
+                        }
+                        
+                        // Calculate gravitational force
+                        const force = G * other.mass / distSq * scale;
+                        const fx = force * dx / dist;
+                        const fy = force * dy / dist;
+                        
+                        // Update velocity (F = ma, a = F/m)
+                        this.vx += fx / this.mass;
+                        this.vy += fy / this.mass;
+                    }
+                }
+                
+                draw(ctx) {
+                    // Draw trail
+                    if (this.trail.length > 1) {
+                        ctx.beginPath();
+                        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                        for (let i = 1; i < this.trail.length; i++) {
+                            ctx.lineTo(this.trail[i].x, this.trail[i].y);
+                        }
+                        ctx.strokeStyle = this.color + '40';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+                    
+                    // Draw planet
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    
+                    // Add glow effect
+                    const gradient = ctx.createRadialGradient(
+                        this.x, this.y, this.radius,
+                        this.x, this.y, this.radius * 2
+                    );
+                    gradient.addColorStop(0, this.color + '80');
+                    gradient.addColorStop(1, this.color + '00');
+                    
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius * 2, 0, Math.PI * 2);
+                    ctx.fillStyle = gradient;
+                    ctx.fill();
+                }
+            }
+            
+            // Initialize simulation
+            function initSimulation() {
+                // Clear existing animation
+                if (animationId) {
+                    cancelAnimationFrame(animationId);
+                }
+                
+                // Create initial planets
+                planets = [
+                    new Planet(canvas.width * 0.3, canvas.height * 0.5, 1000, 0, 0.5),
+                    new Planet(canvas.width * 0.7, canvas.height * 0.5, 1000, 0, -0.5)
+                ];
+                
+                // Start animation
+                animate();
+            }
+            
+            // Animation loop
+            function animate() {
+                // Clear canvas
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Update and draw each planet
+                for (const planet of planets) {
+                    planet.update(planets);
+                    planet.draw(ctx);
+                }
+                
+                // Continue animation
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            // Event listeners
+            canvas.addEventListener('mousedown', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const mass = parseInt(massSlider.value);
+                
+                // Create new planet at mouse position
+                currentPlanet = new Planet(x, y, mass);
+                isDragging = true;
+            });
+            
+            canvas.addEventListener('mousemove', (e) => {
+                if (isDragging && currentPlanet) {
+                    const rect = canvas.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    // Update planet position
+                    currentPlanet.x = x;
+                    currentPlanet.y = y;
+                    
+                    // Clear and redraw
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Draw all planets including the one being dragged
+                    for (const planet of planets) {
+                        planet.draw(ctx);
+                    }
+                    currentPlanet.draw(ctx);
+                }
+            });
+            
+            canvas.addEventListener('mouseup', (e) => {
+                if (isDragging && currentPlanet) {
+                    // Add velocity based on drag
+                    const rect = canvas.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    // Add some initial velocity
+                    currentPlanet.vx = (x - currentPlanet.x) * 0.1;
+                    currentPlanet.vy = (y - currentPlanet.y) * 0.1;
+                    
+                    // Add to planets array
+                    planets.push(currentPlanet);
+                    currentPlanet = null;
+                    isDragging = false;
+                }
+            });
+            
+            canvas.addEventListener('mouseleave', () => {
+                isDragging = false;
+                currentPlanet = null;
+            });
+            
+            resetBtn.addEventListener('click', initSimulation);
+            
+            massSlider.addEventListener('input', (e) => {
+                massValue.textContent = e.target.value;
+            });
+            
+            // Start simulation
+            initSimulation();
+        });
+    </script>
+    <script>
+        // Show result box
+        function showResult(elementId) {
+            document.getElementById(elementId).style.display = 'block';
+        }
+
+        // Force Calculator (F = m * a)
+        function calculateForce() {
+            const mass = parseFloat(document.getElementById('mass').value);
+            const acceleration = parseFloat(document.getElementById('acceleration').value);
+            
+            if (isNaN(mass) || isNaN(acceleration)) {
+                alert('Please enter valid numbers');
+                return;
+            }
+            
+            const force = mass * acceleration;
+            document.getElementById('forceValue').textContent = force.toFixed(2);
+            showResult('forceResult');
+        }
+
+        // Kinetic Energy (KE = 0.5 * m * v²)
+        function calculateKE() {
+            const mass = parseFloat(document.getElementById('keMass').value);
+            const velocity = parseFloat(document.getElementById('velocity').value);
+            
+            if (isNaN(mass) || isNaN(velocity)) {
+                alert('Please enter valid numbers');
+                return;
+            }
+            
+            const ke = 0.5 * mass * Math.pow(velocity, 2);
+            document.getElementById('keValue').textContent = ke.toFixed(2);
+            showResult('keResult');
+        }
+
+        // Ohm's Law (V = I * R)
+        function updateOhmsLawInputs() {
+            const type = document.getElementById('ohmsLawType').value;
+            let html = '';
+            
+            if (type !== 'voltage') {
+                html += `
+                    <div class="mb-3">
+                        <label for="voltage" class="form-label">Voltage (V)</label>
+                        <input type="number" class="form-control" id="voltage" placeholder="Enter voltage">
+                    </div>`;
+            }
+            
+            if (type !== 'current') {
+                html += `
+                    <div class="mb-3">
+                        <label for="current" class="form-label">Current (A)</label>
+                        <input type="number" class="form-control" id="current" placeholder="Enter current">
+                    </div>`;
+            }
+            
+            if (type !== 'resistance') {
+                html += `
+                    <div class="mb-3">
+                        <label for="resistance" class="form-label">Resistance (Ω)</label>
+                        <input type="number" class="form-control" id="resistance" placeholder="Enter resistance">
+                    </div>`;
+            }
+            
+            document.getElementById('ohmsLawInputs').innerHTML = html;
+        }
+
+        function calculateOhmsLaw() {
+            const type = document.getElementById('ohmsLawType').value;
+            let voltage, current, resistance, result;
+            
+            if (type === 'voltage') {
+                current = parseFloat(document.getElementById('current').value);
+                resistance = parseFloat(document.getElementById('resistance').value);
+                
+                if (isNaN(current) || isNaN(resistance)) {
+                    alert('Please enter valid numbers');
+                    return;
+                }
+                
+                result = current * resistance;
+                document.getElementById('ohmsLawValue').textContent = `${result.toFixed(2)} V`;
+            } 
+            else if (type === 'current') {
+                voltage = parseFloat(document.getElementById('voltage').value);
+                resistance = parseFloat(document.getElementById('resistance').value);
+                
+                if (isNaN(voltage) || isNaN(resistance) || resistance === 0) {
+                    alert('Please enter valid numbers (resistance cannot be zero)');
+                    return;
+                }
+                
+                result = voltage / resistance;
+                document.getElementById('ohmsLawValue').textContent = `${result.toFixed(4)} A`;
+            } 
+            else if (type === 'resistance') {
+                voltage = parseFloat(document.getElementById('voltage').value);
+                current = parseFloat(document.getElementById('current').value);
+                
+                if (isNaN(voltage) || isNaN(current) || current === 0) {
+                    alert('Please enter valid numbers (current cannot be zero)');
+                    return;
+                }
+                
+                result = voltage / current;
+                document.getElementById('ohmsLawValue').textContent = `${result.toFixed(2)} Ω`;
+            }
+            
+            showResult('ohmsLawResult');
+        }
+
+        // Molar Mass Calculator (simplified)
+        function calculateMolarMass() {
+            const formula = document.getElementById('formula').value.trim();
+            
+            if (!formula) {
+                alert('Please enter a chemical formula');
+                return;
+            }
+            
+            // This is a simplified version - in a real app, you'd use a proper molecular weight calculator
+            const elements = {
+                'H': 1.01, 'He': 4.00, 'Li': 6.94, 'Be': 9.01, 'B': 10.81,
+                'C': 12.01, 'N': 14.01, 'O': 16.00, 'F': 19.00, 'Ne': 20.18,
+                'Na': 22.99, 'Mg': 24.31, 'Al': 26.98, 'Si': 28.09, 'P': 30.97,
+                'S': 32.07, 'Cl': 35.45, 'K': 39.10, 'Ca': 40.08
+                // Add more elements as needed
+            };
+            
+            // Simple regex to match element symbols and numbers (handles only basic formulas)
+            const regex = /([A-Z][a-z]*)(\d*)/g;
+            let match;
+            let totalMass = 0;
+            let valid = false;
+            
+            while ((match = regex.exec(formula)) !== null) {
+                const element = match[1];
+                const count = match[2] === '' ? 1 : parseInt(match[2]);
+                
+                if (elements[element]) {
+                    totalMass += elements[element] * count;
+                    valid = true;
+                } else {
+                    valid = false;
+                    break;
+                }
+            }
+            
+            if (valid) {
+                document.getElementById('molarMassValue').textContent = totalMass.toFixed(2);
+                showResult('molarMassResult');
+            } else {
+                alert('Invalid formula or element not in database');
+            }
+        }
+
+        // pH Calculator (pH = -log[H+])
+        function calculatePH() {
+            const hConcentration = parseFloat(document.getElementById('hConcentration').value);
+            
+            if (isNaN(hConcentration) || hConcentration <= 0) {
+                alert('Please enter a valid positive number for H⁺ concentration');
+                return;
+            }
+            
+            const ph = -Math.log10(hConcentration);
+            document.getElementById('phValue').textContent = ph.toFixed(2);
+            showResult('phResult');
+        }
+
+        // Dilution Calculator (C1V1 = C2V2)
+        function calculateDilution() {
+            const c1 = parseFloat(document.getElementById('c1').value);
+            const v1 = parseFloat(document.getElementById('v1').value);
+            const v2 = parseFloat(document.getElementById('v2').value);
+            
+            if (isNaN(c1) || isNaN(v1) || isNaN(v2) || v1 <= 0 || v2 <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
+            }
+            
+            if (v2 < v1) {
+                alert('Final volume must be greater than initial volume');
+                return;
+            }
+            
+            const c2 = (c1 * v1) / v2;
+            document.getElementById('finalConc').textContent = c2.toFixed(4);
+            showResult('dilutionResult');
+        }
+
+        // Initialize inputs on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateOhmsLawInputs();
+            
+            // Set up event listeners for gravity selectors
+            document.getElementById('gravity').addEventListener('change', function() {
+                const customContainer = document.getElementById('customGravityContainer');
+                customContainer.style.display = this.value === 'custom' ? 'block' : 'none';
+            });
+
+            document.getElementById('gpeGravity').addEventListener('change', function() {
+                const customContainer = document.getElementById('customGpeGravityContainer');
+                customContainer.style.display = this.value === 'custom' ? 'block' : 'none';
+            });
+        });
+
+        // Biology Calculators
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100; // Convert to meters
+            
+            if (isNaN(weight) || isNaN(height) || height === 0) {
+                alert('Please enter valid weight and height');
+                return;
+            }
+            
+            const bmi = weight / (height * height);
+            document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+            
+            let category = '';
+            if (bmi < 18.5) category = 'Underweight';
+            else if (bmi < 25) category = 'Normal weight';
+            else if (bmi < 30) category = 'Overweight';
+            else category = 'Obese';
+            
+            document.getElementById('bmiCategory').textContent = category;
+            document.getElementById('bmiResult').style.display = 'block';
+        }
+        
+        function calculateCalories() {
+            const age = parseFloat(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('calWeight').value);
+            const height = parseFloat(document.getElementById('calHeight').value);
+            const gender = document.getElementById('gender').value;
+            const activity = parseFloat(document.getElementById('activity').value);
+            
+            if (isNaN(age) || isNaN(weight) || isNaN(height) || age <= 0 || weight <= 0 || height <= 0) {
+                alert('Please enter valid values');
+                return;
+            }
+            
+            // Harris-Benedict equation
+            let bmr;
+            if (gender === 'male') {
+                bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+            } else {
+                bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+            }
+            
+            const tdee = bmr * activity;
+            
+            document.getElementById('maintenanceCalories').textContent = Math.round(tdee);
+            document.getElementById('mildLoss').textContent = Math.round(tdee * 0.9);
+            document.getElementById('weightLoss').textContent = Math.round(tdee * 0.8);
+            document.getElementById('extremeLoss').textContent = Math.round(tdee * 0.6);
+            document.getElementById('calorieResult').style.display = 'block';
+        }
+        
+        function countBases() {
+            const sequence = document.getElementById('dnaSequence').value.toUpperCase();
+            const validBases = ['A', 'T', 'C', 'G'];
+            
+            // Validate input
+            for (const char of sequence) {
+                if (!validBases.includes(char)) {
+                    alert('Invalid DNA sequence. Only A, T, C, G characters are allowed.');
+                    return;
+                }
+            }
+            
+            const aCount = (sequence.match(/A/g) || []).length;
+            const tCount = (sequence.match(/T/g) || []).length;
+            const cCount = (sequence.match(/C/g) || []).length;
+            const gCount = (sequence.match(/G/g) || []).length;
+            const total = sequence.length;
+            const gcContent = total > 0 ? ((cCount + gCount) / total * 100).toFixed(2) : 0;
+            
+            document.getElementById('aCount').textContent = aCount;
+            document.getElementById('tCount').textContent = tCount;
+            document.getElementById('cCount').textContent = cCount;
+            document.getElementById('gCount').textContent = gCount;
+            document.getElementById('gcContent').textContent = gcContent;
+            document.getElementById('dnaLength').textContent = total;
+            document.getElementById('dnaResult').style.display = 'block';
+        }
+        
+        // Advanced Physics Calculators
+        function calculatePendulum() {
+            const length = parseFloat(document.getElementById('pendulumLength').value);
+            let gravity = document.getElementById('gravity').value;
+            
+            if (gravity === 'custom') {
+                gravity = parseFloat(document.getElementById('customGravity').value);
+            } else {
+                gravity = parseFloat(gravity);
+            }
+            
+            if (isNaN(length) || isNaN(gravity) || length <= 0 || gravity <= 0) {
+                alert('Please enter valid values');
+                return;
+            }
+            
+            // T = 2π√(L/g)
+            const period = 2 * Math.PI * Math.sqrt(length / gravity);
+            const frequency = 1 / period;
+            
+            document.getElementById('period').textContent = period.toFixed(2);
+            document.getElementById('frequency').textContent = frequency.toFixed(4);
+            document.getElementById('pendulumResult').style.display = 'block';
+        }
+        
+        function calculateGPE() {
+            const mass = parseFloat(document.getElementById('gpeMass').value);
+            const height = parseFloat(document.getElementById('heightGPE').value);
+            let gravity = document.getElementById('gpeGravity').value;
+            
+            if (gravity === 'custom') {
+                gravity = parseFloat(document.getElementById('customGpeGravity').value);
+            } else {
+                gravity = parseFloat(gravity);
+            }
+            
+            if (isNaN(mass) || isNaN(height) || isNaN(gravity) || mass <= 0 || height < 0) {
+                alert('Please enter valid values');
+                return;
+            }
+            
+            // GPE = mgh
+            const gpe = mass * gravity * height;
+            document.getElementById('gpeValue').textContent = gpe.toFixed(2);
+            document.getElementById('gpeResult').style.display = 'block';
+        }
+        
+        function calculateProjectile() {
+            const v0 = parseFloat(document.getElementById('initialVelocity').value);
+            const angle = parseFloat(document.getElementById('launchAngle').value);
+            const y0 = parseFloat(document.getElementById('initialHeight').value) || 0;
+            const g = 9.81; // m/s²
+            
+            if (isNaN(v0) || isNaN(angle) || v0 <= 0 || angle < 0 || angle > 90) {
+                alert('Please enter valid values (0° ≤ angle ≤ 90°)');
+                return;
+            }
+            
+            const angleRad = angle * Math.PI / 180; // Convert to radians
+            const v0x = v0 * Math.cos(angleRad);
+            const v0y = v0 * Math.sin(angleRad);
+            
+            // Time to reach max height
+            const tUp = v0y / g;
+            // Max height
+            const yMax = y0 + (v0y * tUp) - (0.5 * g * tUp * tUp);
+            
+            // Time to fall from max height
+            const tDown = Math.sqrt((2 * yMax) / g);
+            // Total time of flight
+            const tTotal = tUp + tDown;
+            
+            // Range
+            const range = v0x * tTotal;
+            
+            document.getElementById('maxHeight').textContent = yMax.toFixed(2);
+            document.getElementById('range').textContent = range.toFixed(2);
+            document.getElementById('timeOfFlight').textContent = tTotal.toFixed(2);
+            document.getElementById('projectileResult').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

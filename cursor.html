@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor Studio Pro - Custom Cursor Customization Tool</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light Theme */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f7fa;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a5568;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #818cf8;
+            --accent-hover: #6366f1;
+            --border: #334155;
+            --card-bg: #1e293b;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        /* Main Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        /* CSS Code Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: var(--bg-color);
+            margin: 5% auto;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: var(--accent);
+        }
+        
+        .code-container {
+            position: relative;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .code-container pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        
+        .code-container code {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .copy-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+        
+        .copy-button:hover {
+            background: var(--accent-hover);
+        }
+        
+        .copy-success {
+            color: #4CAF50;
+            text-align: center;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .copy-success.visible {
+            opacity: 1;
+        }
+        
+        .effect-option {
+            position: relative;
+        }
+        
+        .view-css-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-color);
+            color: rgb(233, 14, 14);
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .view-css-button:hover {
+            background: var(--primary-hover);
+        }
+        
+        .css-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .css-modal-content {
+            background: var(--bg-primary);
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 80%;
+            max-height: 80%;
+            overflow: auto;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .css-code {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            margin: 10px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+        
+        .copy-css-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        
+        .copy-css-button:hover {
+            background: var(--primary-hover);
+        }
+        
+        .view-css-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-color);
+            color: rgb(59, 4, 4);
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+        
+        .view-css-button:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+        }
+
+        .preview-area {
+            cursor: var(--cursor-type, auto);
+        }
+
+        .preview-area * {
+            cursor: inherit !important;
+        }
+
+        .preview-area button,
+        .preview-area a,
+        .preview-area [role="button"],
+        .preview-area [onclick] {
+            cursor: pointer !important;
+        }
+
+        .preview-area input[type="text"],
+        .preview-area textarea,
+        .preview-area [contenteditable] {
+            cursor: text !important;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .preview-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .device-preview {
+            display: flex;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 4px;
+        }
+        .device-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+        .device-btn.active,
+        .device-btn:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+        .preview-area {
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 2rem;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .preview-content {
+            max-width: 80%;
+        }
+        .preview-content h3 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        .preview-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            font-size: 0.9375rem;
+        }
+        .btn.primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        .btn.primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+        .btn.outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+        .btn.outline:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem;
+        }
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+            position: relative;
+            border: none;
+            background: none;
+            font-size: 0.9375rem;
+        }
+        .tab.active {
+            color: var(--accent);
+        }
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        .tab-content {
+            padding: 1.5rem;
+            flex: 1;
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        .form-text {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Cursor Grid */
+        .cursor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .cursor-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: var(--bg-secondary);
+        }
+        .cursor-option:hover,
+        .cursor-option.active {
+            border-color: var(--accent);
+            background-color: var(--accent);
+            color: white;
+        }
+        .cursor-option i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Color Picker */
+        .color-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+        .color-option {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .color-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .color-option.active {
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+        #customColorInput {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* Effects Grid */
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .effect-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .effect-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .effect-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .effect-header .form-check {
+            margin: 0;
+            width: 100%;
+        }
+
+        .effect-options {
+            display: none;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+            margin-top: 0.75rem;
+        }
+
+        .effect-card.active .effect-options {
+            display: block;
+        }
+
+        .form-subgroup {
+            margin-top: 0.5rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--border);
+        }
+
+        .form-range {
+            width: 100%;
+            margin-top: -5px;
+        }
+
+        .form-range:focus::-webkit-slider-thumb {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        .form-control-color {
+            width: 100%;
+            height: 38px;
+            padding: 6px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background-color: var(--bg-secondary);
+            background-clip: padding-box;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            outline: 0;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        /* Range Slider */
+        .range-slider {
+            margin: 1.5rem 0;
+        }
+        .range-slider input[type="range"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            -o-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border);
+            outline: none;
+        }
+        .range-slider input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .range-slider input[type="range"]:hover::-webkit-slider-thumb {
+            transform: scale(1.1);
+        }
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8125rem;
+        }
+
+        /* Panel Footer */
+        .panel-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .cursor-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .cursor-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .cursor-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .panel-footer {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cursor Studio Pro</h1>
+            <button class="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+        <main>
+            <div class="main-grid">
+                <!-- Preview Section -->
+                <section class="preview-section">
+                    <div class="preview-header">
+                        <h2>Live Preview</h2>
+                        <div class="device-preview">
+                            <button class="device-btn active" data-device="desktop" aria-label="Desktop view">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="device-btn" data-device="tablet" aria-label="Tablet view">
+                                <i class="fas fa-tablet-alt"></i>
+                            </button>
+                            <button class="device-btn" data-device="mobile" aria-label="Mobile view">
+                                <i class="fas fa-mobile-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="preview-area" id="cursorPreview">
+                        <div class="preview-content">
+                            <h3>Hover over me!</h3>
+                            <p>This is a live preview of your custom cursor. Try different styles and effects in the control panel.</p>
+                            <button class="btn primary">Clickable Button</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Control Panel -->
+                <section class="control-panel">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="basic">Basic</button>
+                        <button class="tab" data-tab="effects">Effects</button>
+                        <button class="tab" data-tab="advanced">Advanced</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- Basic Tab -->
+                        <div class="tab-pane active" id="basic-tab">
+                            <div class="form-group">
+                                <label class="form-label">Cursor Type</label>
+                                <div class="cursor-grid">
+                                    <!-- Basic Cursors -->
+                                    <div class="cursor-option active" data-cursor="default">
+                                        <i class="fas fa-mouse-pointer"></i>
+                                        <div>Default</div>
+                                    </div>
+                                    <div class="cursor-option" data-cursor="pointer">
+                                        <i class="far fa-hand-pointer"></i>
+                                        <div>Pointer</div>
+                                    </div>
+                                    <div class="cursor-option" data-cursor="text">
+                                        <i class="fas fa-i-cursor"></i>
+                                        <div>Text</div>
+                                    </div>
+                                    <div class="cursor-option" data-cursor="move">
+                                        <i class="fas fa-arrows-alt"></i>
+                                        <div>Move</div>
+                                    </div>
+                                    <div class="cursor-option" data-cursor="wait">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <div>Wait</div>
+                                    </div>
+                                    <div class="cursor-option" data-cursor="not-allowed">
+                                        <i class="fas fa-ban"></i>
+                                        <div>Not Allowed</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Cursor Color</label>
+                                <div class="color-picker">
+                                    <div class="color-option active" style="background-color: #4f46e5;" data-color="#4f46e5"></div>
+                                    <div class="color-option" style="background-color: #10b981;" data-color="#10b981"></div>
+                                    <div class="color-option" style="background-color: #f59e0b;" data-color="#f59e0b"></div>
+                                    <div class="color-option" style="background-color: #ef4444;" data-color="#ef4444"></div>
+                                    <div class="color-option" style="background-color: #8b5cf6;" data-color="#8b5cf6"></div>
+                                    <div class="color-option" style="background-color: #000000;" data-color="#000000"></div>
+                                    <div class="color-option" style="background-color: #ffffff; border: 1px solid var(--border);" data-color="#ffffff"></div>
+                                    <div class="color-option" id="customColorPicker">
+                                        <i class="fas fa-palette" style="color: var(--text-primary);"></i>
+                                        <input type="color" id="customColorInput" style="opacity: 0; width: 0; height: 0;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Cursor Size</label>
+                                <div class="range-slider">
+                                    <input type="range" id="cursorSize" min="16" max="64" value="24" class="slider">
+                                    <div class="range-labels">
+                                        <span>Small</span>
+                                        <span>Large</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Effects Tab -->
+                        <div class="tab-pane" id="effects-tab">
+                            <div class="effects-grid">
+                                <!-- Trail Effect -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="trailEffect" class="form-check-input">
+                                            <label for="trailEffect" class="form-check-label">Trail Effect</label>
+                                            <button class="view-css-button" onclick="showTrailCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="trailOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Length</label>
+                                            <input type="range" id="trailLength" min="5" max="20" value="10" class="form-range">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Color</label>
+                                            <input type="color" id="trailColor" value="#4f46e5" class="form-control form-control-color">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Glow Effect -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="glowEffect" class="form-check-input">
+                                            <label for="glowEffect" class="form-check-label">Glow Effect</label>
+                                            <button class="view-css-button" onclick="showGlowCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="glowOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Size</label>
+                                            <input type="range" id="glowSize" min="10" max="50" value="20" class="form-range">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Color</label>
+                                            <input type="color" id="glowColor" value="rgba(79, 70, 229, 0.5)" class="form-control form-control-color">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Particle Effect -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="particleEffect" class="form-check-input">
+                                            <label for="particleEffect" class="form-check-label">Particle Trail</label>
+                                            <button class="view-css-button" onclick="showParticleCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="particleOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Density</label>
+                                            <input type="range" id="particleDensity" min="1" max="10" value="5" class="form-range">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Color</label>
+                                            <input type="color" id="particleColor" value="#4f46e5" class="form-control form-control-color">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Ripple Effect -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="rippleEffect" class="form-check-input">
+                                            <label for="rippleEffect" class="form-check-label">Ripple Effect</label>
+                                            <button class="view-css-button" onclick="showRippleCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="rippleOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Size</label>
+                                            <input type="range" id="rippleSize" min="10" max="100" value="50" class="form-range">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Color</label>
+                                            <input type="color" id="rippleColor" value="rgba(79, 70, 229, 0.3)" class="form-control form-control-color">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sparkle Effect -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="sparkleEffect" class="form-check-input">
+                                            <label for="sparkleEffect" class="form-check-label">Sparkle Effect</label>
+                                            <button class="view-css-button" onclick="showSparkleCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="sparkleOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Intensity</label>
+                                            <input type="range" id="sparkleIntensity" min="1" max="10" value="5" class="form-range">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Magnetic Effect -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="magneticEffect" class="form-check-input">
+                                            <label for="magneticEffect" class="form-check-label">Magnetic Effect</label>
+                                            <button class="view-css-button" onclick="showMagneticCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="magneticOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Strength</label>
+                                            <input type="range" id="magneticStrength" min="1" max="10" value="5" class="form-range">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Text Reveal -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="textRevealEffect" class="form-check-input">
+                                            <label for="textRevealEffect" class="form-check-label">Text Reveal</label>
+                                            <button class="view-css-button" onclick="showTextRevealCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="textRevealOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Text</label>
+                                            <input type="text" id="revealText" class="form-control" value="★" placeholder="Enter text or emoji">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Size</label>
+                                            <input type="range" id="textSize" min="10" max="30" value="16" class="form-range">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Gravity Well -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="gravityWellEffect" class="form-check-input">
+                                            <label for="gravityWellEffect" class="form-check-label">Gravity Well</label>
+                                            <button class="view-css-button" onclick="showGravityWellCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="gravityWellOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Strength</label>
+                                            <input type="range" id="gravityStrength" min="1" max="10" value="5" class="form-range">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Distance</label>
+                                            <input type="range" id="gravityDistance" min="50" max="300" value="150" class="form-range">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Halo Effect -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="haloEffect" class="form-check-input">
+                                            <label for="haloEffect" class="form-check-label">Halo Effect</label>
+                                            <button class="view-css-button" onclick="showHaloCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="haloOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Size</label>
+                                            <input type="range" id="haloSize" min="10" max="100" value="40" class="form-range">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Color</label>
+                                            <input type="color" id="haloColor" value="rgba(79, 70, 229, 0.3)" class="form-control form-control-color">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pulse Effect -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="pulseEffect" class="form-check-input">
+                                            <label for="pulseEffect" class="form-check-label">Pulse Effect</label>
+                                            <button class="view-css-button" onclick="showPulseCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="pulseOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Speed</label>
+                                            <input type="range" id="pulseSpeed" min="0.5" max="2" step="0.1" value="1" class="form-range">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Size</label>
+                                            <input type="range" id="pulseSize" min="5" max="30" value="10" class="form-range">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Laser Effect -->
+                                <div class="effect-card">
+                                    <div class="effect-header">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="laserEffect" class="form-check-input">
+                                            <label for="laserEffect" class="form-check-label">Laser Pointer</label>
+                                            <button class="view-css-button" onclick="showLaserCss()">
+                                                <i class="fas fa-code"></i> View CSS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="effect-options" id="laserOptions">
+                                        <div class="form-group">
+                                            <label class="form-label">Color</label>
+                                            <input type="color" id="laserColor" value="#ff0000" class="form-control form-control-color">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Length</label>
+                                            <input type="range" id="laserLength" min="10" max="100" value="50" class="form-range">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                    <label for="pulseEffect" class="form-check-label">Pulse Effect</label>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Advanced Tab -->
+                        <div class="tab-pane" id="advanced-tab">
+                            <div class="form-group">
+                                <label class="form-label">Import/Export</label>
+                                <div class="btn-group w-100">
+                                    <button class="btn outline" id="exportBtn">
+                                        <i class="fas fa-file-export"></i> Export Settings
+                                    </button>
+                                    <button class="btn outline" id="importBtn">
+                                        <i class="fas fa-file-import"></i> Import Settings
+                                    </button>
+                                </div>
+                                <p class="form-text mt-2">Export or import your cursor settings as JSON</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-footer">
+                        <button id="applyGlobally" class="btn primary">
+                            <i class="fas fa-globe"></i> Apply Globally
+                        </button>
+                        <button id="resetAll" class="btn outline">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.querySelector('.theme-toggle');
+        const icon = themeToggle.querySelector('i');
+        
+        // Check for saved theme preference or use preferred color scheme
+        const savedTheme = localStorage.getItem('theme') || 
+                          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        // Apply the saved theme
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+        
+        // Toggle theme on button click
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+        
+        function updateThemeIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+        
+        // Tab Switching
+        const tabs = document.querySelectorAll('.tab');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and panes
+                tabs.forEach(t => t.classList.remove('active'));
+                tabPanes.forEach(pane => pane.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding pane
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Initialize first tab as active
+        if (tabs.length > 0) {
+            tabs[0].click();
+        }
+
+    // Cursor State Management
+    const cursorState = {
+        size: 24,
+        color: '#4f46e5',
+        type: 'default'
+    };
+
+    // DOM Elements
+    const cursorSizeSlider = document.getElementById('cursorSize');
+    const colorOptions = document.querySelectorAll('.color-option:not(#customColorPicker)');
+    const customColorPicker = document.getElementById('customColorInput');
+    const cursorOptions = document.querySelectorAll('.cursor-option');
+    const cursorPreview = document.getElementById('cursorPreview');
+    const previewContent = cursorPreview.querySelector('.preview-content');
+    
+    // Initialize color picker with default color
+    if (customColorPicker) {
+        customColorPicker.value = cursorState.color;
+    }
+
+    // Update cursor style based on current settings
+    function updateCursorStyle() {
+        // Update CSS variables
+        document.documentElement.style.setProperty('--cursor-size', `${cursorState.size}px`);
+        document.documentElement.style.setProperty('--cursor-color', cursorState.color);
+        document.documentElement.style.setProperty('--cursor-type', cursorState.type);
+        
+        // Update preview area
+        cursorPreview.style.setProperty('--cursor-size', `${cursorState.size}px`);
+        cursorPreview.style.setProperty('--cursor-color', cursorState.color);
+        
+        // Special handling for text cursor
+        previewContent.style.cursor = cursorState.type === 'text' ? 'text' : 'default';
+    }
+
+
+    // Cursor Size Slider
+    cursorSizeSlider.addEventListener('input', (e) => {
+        cursorState.size = e.target.value;
+        updateCursorStyle();
+    });
+
+    // Color Selection
+    colorOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            // Update active state
+            colorOptions.forEach(opt => opt.classList.remove('active'));
+            option.classList.add('active');
+            
+            // Update color in state and custom picker
+            cursorState.color = option.getAttribute('data-color');
+            if (customColorPicker) {
+                customColorPicker.value = cursorState.color;
+            }
+            updateCursorStyle();
+        });
+    });
+    
+    // Custom Color Picker
+    if (customColorPicker) {
+        customColorPicker.addEventListener('input', (e) => {
+            cursorState.color = e.target.value;
+            // Update active state of color options
+            colorOptions.forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('data-color') === e.target.value);
+            });
+            updateCursorStyle();
+        });
+    }
+
+    // Cursor Type Selection
+    function updateCursorType(cursorType) {
+        cursorState.type = cursorType;
+        
+        // Update active state
+        cursorOptions.forEach(opt => {
+            opt.classList.toggle('active', opt.getAttribute('data-cursor') === cursorType);
+        });
+        
+        updateCursorStyle();
+    }
+    
+    // Initialize cursor type selection
+    cursorOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            updateCursorType(option.getAttribute('data-cursor'));
+        });
+    });
+    
+    // Initialize cursor
+    updateCursorType('default');
+    updateCursorStyle();
+
+    // Effect Initialization Functions
+    function initGlowEffect() {
+        const cursor = document.createElement('div');
+        cursor.className = 'cursor-glow';
+        cursor.style.cssText = `
+            position: fixed;
+            width: ${document.getElementById('glowSize').value}px;
+            height: ${document.getElementById('glowSize').value}px;
+            background: ${document.getElementById('glowColor').value};
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            filter: blur(10px);
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background 0.2s;
+        `;
+        document.body.appendChild(cursor);
+        
+        document.addEventListener('mousemove', updateGlowPosition);
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+        });
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'translate(-50%, -50%)';
+        });
+        
+        // Update glow size when changed
+        document.getElementById('glowSize').addEventListener('input', (e) => {
+            cursor.style.width = `${e.target.value}px`;
+            cursor.style.height = `${e.target.value}px`;
+        });
+        
+        // Update glow color when changed
+        document.getElementById('glowColor').addEventListener('input', (e) => {
+            cursor.style.background = e.target.value;
+        });
+        
+        return cursor;
+    }
+    
+    function updateGlowPosition(e) {
+        const cursor = document.querySelector('.cursor-glow');
+        if (cursor) {
+            cursor.style.left = `${e.clientX}px`;
+            cursor.style.top = `${e.clientY}px`;
+        }
+    }
+    
+    function removeGlowEffect() {
+        const cursor = document.querySelector('.cursor-glow');
+        if (cursor) {
+            cursor.remove();
+            document.removeEventListener('mousemove', updateGlowPosition);
+            document.removeEventListener('mousedown', null);
+            document.removeEventListener('mouseup', null);
+        }
+    }
+    
+    function initParticleEffect() {
+        const particles = [];
+        const particleCount = document.getElementById('particleDensity').value * 5;
+        const particleColor = document.getElementById('particleColor').value;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.cssText = `
+                position: fixed;
+                width: 4px;
+                height: 4px;
+                background: ${particleColor};
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9998;
+                opacity: 0;
+                transition: transform 0.1s, opacity 0.5s;
+            `;
+            document.body.appendChild(particle);
+            particles.push(particle);
+        }
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let particleIndex = 0;
+        
+        function updateParticles() {
+            if (particles.length === 0) return;
+            
+            const particle = particles[particleIndex];
+            particle.style.left = `${mouseX + (Math.random() * 20 - 10)}px`;
+            particle.style.top = `${mouseY + (Math.random() * 20 - 10)}px`;
+            particle.style.opacity = '0.8';
+            particle.style.transform = 'scale(1)';
+            
+            setTimeout(() => {
+                particle.style.opacity = '0';
+                particle.style.transform = 'scale(0.1)';
+            }, 1000);
+            
+            particleIndex = (particleIndex + 1) % particles.length;
+            requestAnimationFrame(updateParticles);
+        }
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        updateParticles();
+        
+        return { particles, updateParticles };
+    }
+    
+    function removeParticleEffect() {
+        document.querySelectorAll('.particle').forEach(particle => {
+            particle.remove();
+        });
+    }
+    
+    // Add more effect initialization functions here...
+    function initRippleEffect() {
+        const ripple = document.createElement('div');
+        ripple.className = 'ripple-effect';
+        document.body.appendChild(ripple);
+        
+        function createRipple(e) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.cssText = `
+                position: fixed;
+                width: 20px;
+                height: 20px;
+                background: ${document.getElementById('rippleColor').value};
+                border-radius: 50%;
+                transform: translate(-50%, -50%) scale(0);
+                pointer-events: none;
+                z-index: 9997;
+                opacity: 0.6;
+            `;
+            ripple.style.left = `${e.clientX}px`;
+            ripple.style.top = `${e.clientY}px`;
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.style.transition = 'all 0.8s ease-out';
+                ripple.style.transform = `translate(-50%, -50%) scale(${document.getElementById('rippleSize').value / 10})`;
+                ripple.style.opacity = '0';
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 800);
+            }, 10);
+        }
+        
+        document.addEventListener('click', createRipple);
+        
+        return { ripple, createRipple };
+    }
+    
+    function removeRippleEffect() {
+        document.querySelectorAll('.ripple, .ripple-effect').forEach(el => el.remove());
+        document.removeEventListener('click', null);
+    }
+    
+    // Initialize remaining effect functions with stubs
+    function initSparkleEffect() {
+        const sparkleContainer = document.createElement('div');
+        sparkleContainer.className = 'sparkle-container';
+        document.body.appendChild(sparkleContainer);
+        
+        const sparkles = [];
+        let isMouseMoving = false;
+        let lastX = 0;
+        let lastY = 0;
+        let animationFrame;
+        
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            
+            const size = Math.random() * 6 + 4;
+            const color = document.getElementById('sparkleColor').value;
+            
+            sparkle.style.cssText = `
+                position: fixed;
+                width: ${size}px;
+                height: ${size}px;
+                background: ${color};
+                border-radius: 50%;
+                pointer-events: none;
+                transform: translate(-50%, -50%);
+                z-index: 9996;
+                box-shadow: 0 0 10px 2px ${color};
+                opacity: 0;
+                transition: all 0.5s ease-out;
+            `;
+            
+            sparkle.style.left = `${x}px`;
+            sparkle.style.top = `${y}px`;
+            
+            sparkle.x = x;
+            sparkle.y = y;
+            sparkle.size = size;
+            sparkle.life = 1;
+            sparkle.speed = Math.random() * 2 + 1;
+            
+            // Random direction
+            sparkle.vx = (Math.random() - 0.5) * 10;
+            sparkle.vy = (Math.random() - 0.5) * 10;
+            
+            sparkleContainer.appendChild(sparkle);
+            sparkles.push(sparkle);
+            
+            // Fade in
+            setTimeout(() => {
+                sparkle.style.opacity = '0.8';
+            }, 10);
+            
+            return sparkle;
+        }
+        
+        function updateSparkles() {
+            const now = Date.now();
+            
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+                const sparkle = sparkles[i];
+                
+                // Update position
+                sparkle.x += sparkle.vx;
+                sparkle.y += sparkle.vy + 0.1; // Slight gravity
+                sparkle.life -= 0.02;
+                
+                // Update element
+                sparkle.style.left = `${sparkle.x}px`;
+                sparkle.style.top = `${sparkle.y}px`;
+                sparkle.style.opacity = sparkle.life * 0.8;
+                
+                // Remove if dead
+                if (sparkle.life <= 0) {
+                    sparkle.remove();
+                    sparkles.splice(i, 1);
+                }
+            }
+            
+            if (isMouseMoving || sparkles.length > 0) {
+                animationFrame = requestAnimationFrame(updateSparkles);
+            }
+        }
+        
+        function handleMouseMove(e) {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            // Create sparkles along the path
+            const dx = x - lastX;
+            const dy = y - lastY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance > 5) {
+                const steps = Math.floor(distance / 5);
+                for (let i = 0; i < steps; i++) {
+                    const t = i / steps;
+                    const sx = lastX + dx * t;
+                    const sy = lastY + dy * t;
+                    
+                    if (Math.random() < 0.3) {
+                        createSparkle(sx, sy);
+                    }
+                }
+                
+                lastX = x;
+                lastY = y;
+            }
+            
+            if (!isMouseMoving) {
+                isMouseMoving = true;
+                updateSparkles();
+            }
+        }
+        
+        function handleMouseLeave() {
+            isMouseMoving = false;
+        }
+        
+        // Add event listeners
+        document.addEventListener('mousemove', handleMouseMove);
+        document.addEventListener('mouseleave', handleMouseLeave);
+        
+        // Cleanup function
+        return {
+            container: sparkleContainer,
+            handleMouseMove,
+            handleMouseLeave,
+            animationFrame
+        };
+    }
+    
+    function removeSparkleEffect() {
+        const container = document.querySelector('.sparkle-container');
+        if (container) {
+            container.remove();
+        }
+        cancelAnimationFrame(animationFrame);
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseleave', handleMouseLeave);
+    }
+    function initMagneticEffect() {
+        // Add magnetic class to preview content
+        const previewContent = document.querySelector('.preview-content');
+        if (previewContent) {
+            previewContent.classList.add('magnetic-enabled');
+        }
+        
+        // Create magnetic elements in the preview
+        const magneticElements = [];
+        const previewArea = document.querySelector('.preview-area');
+        
+        // Create some example elements that will be magnetic
+        const elements = [
+            { text: 'Drag Me!', x: '20%', y: '30%', color: '#4f46e5' },
+            { text: 'Try Me!', x: '70%', y: '40%', color: '#10b981' },
+            { text: 'Pull Me!', x: '40%', y: '70%', color: '#f59e0b' }
+        ];
+        
+        elements.forEach((elem, index) => {
+            const el = document.createElement('div');
+            el.className = 'magnetic-element';
+            el.textContent = elem.text;
+            el.style.cssText = `
+                position: absolute;
+                left: ${elem.x};
+                top: ${elem.y};
+                background: ${elem.color};
+                color: white;
+                padding: 10px 15px;
+                border-radius: 20px;
+                cursor: pointer;
+                transform: translate(-50%, -50%);
+                transition: transform 0.1s ease-out;
+                z-index: 10;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                user-select: none;
+                pointer-events: auto;
+            `;
+            
+            previewArea.appendChild(el);
+            magneticElements.push({
+                element: el,
+                x: 0,
+                y: 0,
+                vx: 0,
+                vy: 0,
+                originalX: 0,
+                originalY: 0,
+                isDragging: false
+            });
+        });
+        
+        // Get magnetic strength from options or use default
+        let strength = 0.2;
+        const strengthInput = document.getElementById('magneticStrength');
+        if (strengthInput) {
+            strength = parseFloat(strengthInput.value) / 100;
+            strengthInput.addEventListener('input', (e) => {
+                strength = parseFloat(e.target.value) / 100;
+            });
+        }
+        
+        // Store original positions
+        magneticElements.forEach(item => {
+            const rect = item.element.getBoundingClientRect();
+            item.originalX = rect.left + rect.width / 2;
+            item.originalY = rect.top + rect.height / 2;
+            item.x = item.originalX;
+            item.y = item.originalY;
+        });
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let isActive = true;
+        let animationFrame;
+        
+        function updatePositions() {
+            if (!isActive) return;
+            
+            magneticElements.forEach(item => {
+                if (item.isDragging) return;
+                
+                const dx = mouseX - item.x;
+                const dy = mouseY - item.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const maxDistance = 150; // Pixels
+                
+                if (distance < maxDistance) {
+                    // Calculate attraction force (stronger when closer)
+                    const force = (1 - distance / maxDistance) * strength * 10;
+                    
+                    // Apply force
+                    item.vx += dx * 0.001 * force;
+                    item.vy += dy * 0.001 * force;
+                }
+                
+                // Add some friction
+                item.vx *= 0.9;
+                item.vy *= 0.9;
+                
+                // Apply velocity
+                item.x += item.vx;
+                item.y += item.vy;
+                
+                // Add spring force back to original position
+                const dx2 = item.originalX - item.x;
+                const dy2 = item.originalY - item.y;
+                item.vx += dx2 * 0.01;
+                item.vy += dy2 * 0.01;
+                
+                // Update element position
+                item.element.style.transform = `translate(calc(${item.x}px - 50%), calc(${item.y}px - 50%))`;
+            });
+            
+            animationFrame = requestAnimationFrame(updatePositions);
+        }
+        
+        function handleMouseMove(e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            if (!isActive) {
+                isActive = true;
+                updatePositions();
+            }
+        }
+        
+        function handleMouseUp(e) {
+            magneticElements.forEach(item => {
+                item.isDragging = false;
+                document.removeEventListener('mousemove', handleDrag);
+                document.removeEventListener('mouseup', handleMouseUp);
+            });
+        }
+        
+        function handleDrag(e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            magneticElements.forEach(item => {
+                if (item.isDragging) {
+                    item.x = mouseX;
+                    item.y = mouseY;
+                    item.element.style.transform = `translate(calc(${item.x}px - 50%), calc(${item.y}px - 50%))`;
+                }
+            });
+        }
+        
+        // Add drag functionality
+        magneticElements.forEach(item => {
+            item.element.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                item.isDragging = true;
+                document.addEventListener('mousemove', handleDrag);
+                document.addEventListener('mouseup', handleMouseUp);
+            });
+        });
+        
+        // Start animation
+        updatePositions();
+        
+        // Add event listeners
+        document.addEventListener('mousemove', handleMouseMove);
+        
+        // Cleanup function
+        return {
+            elements: magneticElements,
+            handleMouseMove,
+            handleDrag,
+            handleMouseUp,
+            animationFrame
+        };
+    }
+    
+    function removeMagneticEffect() {
+        // Remove magnetic class
+        const previewContent = document.querySelector('.preview-content');
+        if (previewContent) {
+            previewContent.classList.remove('magnetic-enabled');
+        }
+        
+        // Remove magnetic elements
+        document.querySelectorAll('.magnetic-element').forEach(el => el.remove());
+        
+        // Remove event listeners
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mousemove', handleDrag);
+        document.removeEventListener('mouseup', handleMouseUp);
+        
+        // Stop animation
+        if (animationFrame) {
+            cancelAnimationFrame(animationFrame);
+        }
+    }
+    function initTextRevealEffect() {
+        // Add text-reveal class to preview content
+        const previewContent = document.querySelector('.preview-content');
+        if (previewContent) {
+            previewContent.classList.add('text-reveal-enabled');
+        }
+        
+        // Create some example text elements
+        const previewArea = document.querySelector('.preview-area');
+        const sampleTexts = [
+            'Hover over me!',
+            'Watch the effect!',
+            'Try it out!',
+            'Amazing, right?'
+        ];
+        
+        // Create a container for the text elements
+        const textContainer = document.createElement('div');
+        textContainer.className = 'text-reveal-container';
+        textContainer.style.cssText = `
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            max-width: 80%;
+            margin: 0 auto;
+        `;
+        
+        // Create text elements
+        sampleTexts.forEach((text, index) => {
+            const textEl = document.createElement('div');
+            textEl.className = 'reveal-text';
+            textEl.textContent = text;
+            textEl.style.cssText = `
+                font-size: ${24 + index * 4}px;
+                font-weight: ${600 + index * 100};
+                color: var(--text-primary);
+                position: relative;
+                display: inline-block;
+                cursor: pointer;
+                overflow: hidden;
+                line-height: 1.4;
+            `;
+            
+            // Create the reveal overlay
+            const overlay = document.createElement('span');
+            overlay.className = 'reveal-overlay';
+            overlay.style.cssText = `
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: var(--accent);
+                transform: translateX(-100%);
+                transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+                mix-blend-mode: difference;
+                pointer-events: none;
+            `;
+            
+            // Create the text content wrapper
+            const textWrapper = document.createElement('span');
+            textWrapper.className = 'reveal-text-wrapper';
+            textWrapper.style.cssText = `
+                position: relative;
+                display: inline-block;
+            `;
+            
+            // Add the text node to the wrapper
+            const textNode = document.createTextNode(text);
+            textWrapper.appendChild(textNode);
+            
+            // Clear the text content and add the wrapper and overlay
+            textEl.textContent = '';
+            textEl.appendChild(textWrapper);
+            textEl.appendChild(overlay);
+            
+            // Add hover effect
+            textEl.addEventListener('mouseenter', () => {
+                overlay.style.transform = 'translateX(0%)';
+                overlay.style.transition = 'transform 0.6s cubic-bezier(0.19, 1, 0.22, 1)';
+            });
+            
+            textEl.addEventListener('mouseleave', () => {
+                overlay.style.transform = 'translateX(100%)';
+                overlay.style.transition = 'transform 0.6s cubic-bezier(0.19, 1, 0.22, 1)';
+            });
+            
+            textContainer.appendChild(textEl);
+        });
+        
+        // Add to preview area
+        previewArea.appendChild(textContainer);
+        
+        // Get effect color from options or use accent color
+        let effectColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+        const colorInput = document.getElementById('textRevealColor');
+        
+        if (colorInput) {
+            effectColor = colorInput.value;
+            colorInput.addEventListener('input', (e) => {
+                document.querySelectorAll('.reveal-overlay').forEach(overlay => {
+                    overlay.style.background = e.target.value;
+                });
+            });
+        }
+        
+        // Apply initial color
+        document.querySelectorAll('.reveal-overlay').forEach(overlay => {
+            overlay.style.background = effectColor;
+        });
+        
+        // Cleanup function
+        return {
+            container: textContainer,
+            colorInput
+        };
+    }
+    
+    function removeTextRevealEffect() {
+        // Remove text-reveal class
+        const previewContent = document.querySelector('.preview-content');
+        if (previewContent) {
+            previewContent.classList.remove('text-reveal-enabled');
+        }
+        
+        // Remove text container
+        const container = document.querySelector('.text-reveal-container');
+        if (container) {
+            container.remove();
+        }
+        
+        // Remove event listeners
+        const colorInput = document.getElementById('textRevealColor');
+        if (colorInput) {
+            colorInput.oninput = null;
+        }
+    }
+    function initPulseEffect() {
+        // Create pulse element
+        const pulse = document.createElement('div');
+        pulse.className = 'cursor-pulse';
+        
+        // Get pulse color and size from options or use defaults
+        let pulseColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+        let pulseSize = 40; // Default size in pixels
+        
+        const colorInput = document.getElementById('pulseColor');
+        const sizeInput = document.getElementById('pulseSize');
+        
+        if (colorInput) {
+            pulseColor = colorInput.value;
+            colorInput.addEventListener('input', (e) => {
+                pulseColor = e.target.value;
+                updatePulseStyle();
+            });
+        }
+        
+        if (sizeInput) {
+            pulseSize = parseInt(sizeInput.value);
+            sizeInput.addEventListener('input', (e) => {
+                pulseSize = parseInt(e.target.value);
+                updatePulseStyle();
+            });
+        }
+        
+        // Set initial styles
+        function updatePulseStyle() {
+            pulse.style.cssText = `
+                position: fixed;
+                width: ${pulseSize}px;
+                height: ${pulseSize}px;
+                background: ${pulseColor};
+                border-radius: 50%;
+                pointer-events: none;
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+                z-index: 9995;
+                mix-blend-mode: screen;
+                transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            `;
+        }
+        
+        updatePulseStyle();
+        document.body.appendChild(pulse);
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let isPulsing = false;
+        let pulseInterval;
+        
+        // Update pulse position
+        function updatePulsePosition(e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            pulse.style.left = `${mouseX}px`;
+            pulse.style.top = `${mouseY}px`;
+        }
+        
+        // Create pulse animation
+        function createPulse() {
+            if (isPulsing) return;
+            
+            isPulsing = true;
+            
+            // Reset and show pulse
+            pulse.style.transform = `translate(-50%, -50%) scale(0)`;
+            pulse.style.opacity = '0.8';
+            
+            // Animate
+            setTimeout(() => {
+                pulse.style.transform = `translate(-50%, -50%) scale(3)`;
+                pulse.style.opacity = '0';
+                pulse.style.transition = 'transform 1s ease-out, opacity 1s ease-out';
+                
+                // Reset after animation
+                setTimeout(() => {
+                    pulse.style.transition = 'none';
+                    isPulsing = false;
+                }, 1000);
+            }, 10);
+        }
+        
+        // Start pulsing at regular intervals
+        function startPulsing() {
+            if (!pulseInterval) {
+                createPulse(); // Initial pulse
+                pulseInterval = setInterval(createPulse, 1500); // Pulse every 1.5 seconds
+            }
+        }
+        
+        // Stop pulsing
+        function stopPulsing() {
+            if (pulseInterval) {
+                clearInterval(pulseInterval);
+                pulseInterval = null;
+            }
+            pulse.style.opacity = '0';
+        }
+        
+        // Add event listeners
+        document.addEventListener('mousemove', updatePulsePosition);
+        document.addEventListener('mouseenter', startPulsing);
+        document.addEventListener('mouseleave', stopPulsing);
+        
+        // Start the effect
+        startPulsing();
+        
+        // Cleanup function
+        return {
+            pulseElement: pulse,
+            updatePulsePosition,
+            createPulse,
+            startPulsing,
+            stopPulsing
+        };
+    }
+    
+    function removePulseEffect() {
+        // Remove pulse element
+        const pulse = document.querySelector('.cursor-pulse');
+        if (pulse) {
+            pulse.remove();
+        }
+        
+        // Remove event listeners
+        document.removeEventListener('mousemove', updatePulsePosition);
+        document.removeEventListener('mouseenter', startPulsing);
+        document.removeEventListener('mouseleave', stopPulsing);
+        
+        // Clear interval
+        if (pulseInterval) {
+            clearInterval(pulseInterval);
+        }
+    }
+    function initGravityWellEffect() {
+        // Add gravity-well class to preview content
+        const previewContent = document.querySelector('.preview-content');
+        if (previewContent) {
+            previewContent.classList.add('gravity-well-enabled');
+        }
+        
+        // Create elements that will be affected by gravity
+        const previewArea = document.querySelector('.preview-area');
+        const elements = [];
+        const numElements = 15;
+        
+        // Get strength from options or use default
+        let strength = 0.5;
+        const strengthInput = document.getElementById('gravityWellStrength');
+        if (strengthInput) {
+            strength = parseFloat(strengthInput.value) / 100;
+            strengthInput.addEventListener('input', (e) => {
+                strength = parseFloat(e.target.value) / 100;
+            });
+        }
+        
+        // Create particles
+        for (let i = 0; i < numElements; i++) {
+            const el = document.createElement('div');
+            el.className = 'gravity-particle';
+            
+            // Random size between 5 and 15px
+            const size = 5 + Math.random() * 10;
+            
+            // Random pastel color
+            const hue = Math.floor(Math.random() * 360);
+            const color = `hsl(${hue}, 70%, 70%)`;
+            
+            el.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                background: ${color};
+                border-radius: 50%;
+                pointer-events: none;
+                transform: translate(-50%, -50%);
+                transition: transform 0.1s ease-out;
+                z-index: 10;
+                box-shadow: 0 0 10px ${color};
+            `;
+            
+            // Random position within preview area
+            const x = 10 + Math.random() * 80;
+            const y = 10 + Math.random() * 80;
+            
+            el.style.left = `${x}%`;
+            el.style.top = `${y}%`;
+            
+            previewArea.appendChild(el);
+            
+            elements.push({
+                element: el,
+                x: 0,
+                y: 0,
+                vx: 0,
+                vy: 0,
+                size: size,
+                originalX: x,
+                originalY: y
+            });
+        }
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let isActive = true;
+        let animationFrame;
+        
+        // Store preview area boundaries
+        let previewRect = previewArea.getBoundingClientRect();
+        
+        // Update element positions based on gravity
+        function updatePositions() {
+            if (!isActive) return;
+            
+            elements.forEach(item => {
+                // Get element position
+                const rect = item.element.getBoundingClientRect();
+                item.x = rect.left + rect.width / 2;
+                item.y = rect.top + rect.height / 2;
+                
+                // Calculate distance to cursor
+                const dx = mouseX - item.x;
+                const dy = mouseY - item.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                // Apply gravity force (stronger when closer)
+                if (distance > 0) {
+                    const force = strength * 10000 / (distance * distance);
+                    
+                    // Apply force (inverse square law)
+                    item.vx += (dx / distance) * force * 0.1;
+                    item.vy += (dy / distance) * force * 0.1;
+                }
+                
+                // Add some friction
+                item.vx *= 0.95;
+                item.vy *= 0.95;
+                
+                // Apply velocity
+                let newX = parseFloat(item.element.style.left) + item.vx;
+                let newY = parseFloat(item.element.style.top) + item.vy;
+                
+                // Keep within bounds
+                if (newX < 0) {
+                    newX = 0;
+                    item.vx *= -0.5;
+                } else if (newX > 100) {
+                    newX = 100;
+                    item.vx *= -0.5;
+                }
+                
+                if (newY < 0) {
+                    newY = 0;
+                    item.vy *= -0.5;
+                } else if (newY > 100) {
+                    newY = 100;
+                    item.vy *= -0.5;
+                }
+                
+                // Update element position
+                item.element.style.left = `${newX}%`;
+                item.element.style.top = `${newY}%`;
+            });
+            
+            animationFrame = requestAnimationFrame(updatePositions);
+        }
+        
+        function handleMouseMove(e) {
+            // Convert mouse position to percentage relative to preview area
+            const rect = previewArea.getBoundingClientRect();
+            mouseX = ((e.clientX - rect.left) / rect.width) * 100;
+            mouseY = ((e.clientY - rect.top) / rect.height) * 100;
+            
+            if (!isActive) {
+                isActive = true;
+                updatePositions();
+            }
+        }
+        
+        function handleResize() {
+            previewRect = previewArea.getBoundingClientRect();
+        }
+        
+        // Add event listeners
+        previewArea.addEventListener('mousemove', handleMouseMove);
+        window.addEventListener('resize', handleResize);
+        
+        // Start animation
+        updatePositions();
+        
+        // Cleanup function
+        return {
+            elements,
+            handleMouseMove,
+            handleResize,
+            animationFrame
+        };
+    }
+    
+    function removeGravityWellEffect() {
+        // Remove gravity-well class
+        const previewContent = document.querySelector('.preview-content');
+        if (previewContent) {
+            previewContent.classList.remove('gravity-well-enabled');
+        }
+        
+        // Remove gravity particles
+        document.querySelectorAll('.gravity-particle').forEach(el => el.remove());
+        
+        // Remove event listeners
+        const previewArea = document.querySelector('.preview-area');
+        if (previewArea) {
+            previewArea.removeEventListener('mousemove', handleMouseMove);
+        }
+        window.removeEventListener('resize', handleResize);
+        
+        // Stop animation
+        if (animationFrame) {
+            cancelAnimationFrame(animationFrame);
+        }
+    }
+    function initHaloEffect() {
+        // Create halo element
+        const halo = document.createElement('div');
+        halo.className = 'cursor-halo';
+        
+        // Get halo color and size from options or use defaults
+        let haloColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+        let haloSize = 80; // Default size in pixels
+        let haloBlur = 15; // Default blur amount
+        
+        const colorInput = document.getElementById('haloColor');
+        const sizeInput = document.getElementById('haloSize');
+        const blurInput = document.getElementById('haloBlur');
+        
+        // Update halo style based on inputs
+        function updateHaloStyle() {
+            halo.style.cssText = `
+                position: fixed;
+                width: ${haloSize}px;
+                height: ${haloSize}px;
+                border: 2px solid ${haloColor};
+                border-radius: 50%;
+                pointer-events: none;
+                transform: translate(-50%, -50%) scale(0.9);
+                opacity: 0;
+                z-index: 9994;
+                filter: blur(${haloBlur}px);
+                transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+                box-shadow: 0 0 ${haloBlur * 1.5}px ${haloBlur * 0.8}px ${haloColor};
+            `;
+        }
+        
+        // Set up event listeners for controls
+        if (colorInput) {
+            haloColor = colorInput.value;
+            colorInput.addEventListener('input', (e) => {
+                haloColor = e.target.value;
+                updateHaloStyle();
+            });
+        }
+        
+        if (sizeInput) {
+            haloSize = parseInt(sizeInput.value);
+            sizeInput.addEventListener('input', (e) => {
+                haloSize = parseInt(e.target.value);
+                updateHaloStyle();
+            });
+        }
+        
+        if (blurInput) {
+            haloBlur = parseInt(blurInput.value);
+            blurInput.addEventListener('input', (e) => {
+                haloBlur = parseInt(e.target.value);
+                updateHaloStyle();
+            });
+        }
+        
+        // Apply initial styles
+        updateHaloStyle();
+        document.body.appendChild(halo);
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        let isActive = false;
+        let animationFrame;
+        
+        // Smooth follow effect
+        function lerp(start, end, t) {
+            return start * (1 - t) + end * t;
+        }
+        
+        // Update halo position
+        function updateHaloPosition(e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            if (!isActive) {
+                isActive = true;
+                halo.style.opacity = '0.7';
+                halo.style.transform = 'translate(-50%, -50%) scale(1)';
+                animateHalo();
+            }
+        }
+        
+        // Smooth animation loop
+        function animateHalo() {
+            // Smoothly follow the cursor
+            targetX = lerp(targetX, mouseX, 0.1);
+            targetY = lerp(targetY, mouseY, 0.1);
+            
+            // Update halo position
+            halo.style.left = `${targetX}px`;
+            halo.style.top = `${targetY}px`;
+            
+            // Continue animation
+            animationFrame = requestAnimationFrame(animateHalo);
+        }
+        
+        // Handle mouse leave
+        function handleMouseLeave() {
+            isActive = false;
+            halo.style.opacity = '0';
+            halo.style.transform = 'translate(-50%, -50%) scale(0.9)';
+            
+            if (animationFrame) {
+                cancelAnimationFrame(animationFrame);
+                animationFrame = null;
+            }
+        }
+        
+        // Add event listeners
+        document.addEventListener('mousemove', updateHaloPosition);
+        document.addEventListener('mouseleave', handleMouseLeave);
+        
+        // Cleanup function
+        return {
+            haloElement: halo,
+            updateHaloPosition,
+            handleMouseLeave,
+            animationFrame
+        };
+    }
+    
+    function removeHaloEffect() {
+        // Remove halo element
+        const halo = document.querySelector('.cursor-halo');
+        if (halo) {
+            halo.remove();
+        }
+        
+        // Remove event listeners
+        document.removeEventListener('mousemove', updateHaloPosition);
+        document.removeEventListener('mouseleave', handleMouseLeave);
+        
+        // Stop animation
+        if (animationFrame) {
+            cancelAnimationFrame(animationFrame);
+        }
+    }
+    function initLaserEffect() {
+        // Create laser container
+        const laserContainer = document.createElement('div');
+        laserContainer.className = 'laser-container';
+        laserContainer.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9993;
+            overflow: hidden;
+        `;
+        
+        // Create laser beam
+        const laserBeam = document.createElement('div');
+        laserBeam.className = 'laser-beam';
+        
+        // Create laser dot
+        const laserDot = document.createElement('div');
+        laserDot.className = 'laser-dot';
+        
+        // Get laser color and width from options or use defaults
+        let laserColor = '#ff0000';
+        let laserWidth = 2;
+        let dotSize = 8;
+        
+        const colorInput = document.getElementById('laserColor');
+        const widthInput = document.getElementById('laserWidth');
+        const dotSizeInput = document.getElementById('laserDotSize');
+        
+        // Update laser style based on inputs
+        function updateLaserStyle() {
+            // Update beam style
+            laserBeam.style.cssText = `
+                position: absolute;
+                height: ${laserWidth}px;
+                background: ${laserColor};
+                transform-origin: 0 50%;
+                pointer-events: none;
+                filter: drop-shadow(0 0 4px ${laserColor});
+                opacity: 0;
+                transition: opacity 0.2s ease-out;
+            `;
+            
+            // Update dot style
+            laserDot.style.cssText = `
+                position: absolute;
+                width: ${dotSize}px;
+                height: ${dotSize}px;
+                background: ${laserColor};
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                filter: drop-shadow(0 0 4px ${laserColor});
+                opacity: 0;
+                transition: opacity 0.2s ease-out, transform 0.1s ease-out;
+            `;
+        }
+        
+        // Set up event listeners for controls
+        if (colorInput) {
+            laserColor = colorInput.value;
+            colorInput.addEventListener('input', (e) => {
+                laserColor = e.target.value;
+                updateLaserStyle();
+            });
+        }
+        
+        if (widthInput) {
+            laserWidth = parseInt(widthInput.value);
+            widthInput.addEventListener('input', (e) => {
+                laserWidth = parseInt(e.target.value);
+                updateLaserStyle();
+            });
+        }
+        
+        if (dotSizeInput) {
+            dotSize = parseInt(dotSizeInput.value);
+            dotSizeInput.addEventListener('input', (e) => {
+                dotSize = parseInt(e.target.value);
+                updateLaserStyle();
+            });
+        }
+        
+        // Apply initial styles
+        updateLaserStyle();
+        
+        // Add elements to container
+        laserContainer.appendChild(laserBeam);
+        laserContainer.appendChild(laserDot);
+        document.body.appendChild(laserContainer);
+        
+        let isActive = false;
+        let mouseX = 0;
+        let mouseY = 0;
+        let lastX = 0;
+        let lastY = 0;
+        
+        // Update laser position and angle
+        function updateLaserPosition(e) {
+            lastX = mouseX;
+            lastY = mouseY;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            if (!isActive) {
+                isActive = true;
+                laserBeam.style.opacity = '0.8';
+                laserDot.style.opacity = '1';
+            }
+            
+            // Update dot position
+            laserDot.style.left = `${mouseX}px`;
+            laserDot.style.top = `${mouseY}px`;
+            
+            // Calculate distance and angle for beam
+            const dx = mouseX - lastX;
+            const dy = mouseY - lastY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            
+            // Update beam position and rotation
+            laserBeam.style.width = `${distance}px`;
+            laserBeam.style.left = `${lastX}px`;
+            laserBeam.style.top = `${lastY}px`;
+            laserBeam.style.transform = `rotate(${angle}deg)`;
+        }
+        
+        // Handle mouse leave
+        function handleMouseLeave() {
+            isActive = false;
+            laserBeam.style.opacity = '0';
+            laserDot.style.opacity = '0';
+        }
+        
+        // Add event listeners
+        document.addEventListener('mousemove', updateLaserPosition);
+        document.addEventListener('mouseleave', handleMouseLeave);
+        
+        // Show initial dot at cursor position
+        const initialDot = document.createElement('div');
+        initialDot.className = 'laser-dot-initial';
+        initialDot.style.cssText = `
+            position: fixed;
+            width: ${dotSize}px;
+            height: ${dotSize}px;
+            background: ${laserColor};
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9993;
+            opacity: 0;
+            transition: opacity 0.3s ease-out;
+        `;
+        document.body.appendChild(initialDot);
+        
+        // Show initial dot briefly when effect starts
+        setTimeout(() => {
+            initialDot.style.opacity = '0.8';
+            setTimeout(() => {
+                initialDot.style.opacity = '0';
+                setTimeout(() => {
+                    if (initialDot.parentNode) {
+                        initialDot.remove();
+                    }
+                }, 300);
+            }, 500);
+        }, 100);
+        
+        // Cleanup function
+        return {
+            container: laserContainer,
+            beam: laserBeam,
+            dot: laserDot,
+            initialDot,
+            updateLaserPosition,
+            handleMouseLeave
+        };
+    }
+    
+    function removeLaserEffect() {
+        // Remove laser elements
+        const container = document.querySelector('.laser-container');
+        const initialDot = document.querySelector('.laser-dot-initial');
+        
+        if (container) container.remove();
+        if (initialDot) initialDot.remove();
+        
+        // Remove event listeners
+        document.removeEventListener('mousemove', updateLaserPosition);
+        document.removeEventListener('mouseleave', handleMouseLeave);
+    }
+
+    // Device Preview Toggle
+    const deviceButtons = document.querySelectorAll('.device-btn');
+    const previewArea = document.querySelector('.preview-area');
+    
+    deviceButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Remove active class from all device buttons
+            deviceButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            button.classList.add('active');
+            
+            // Update preview area class
+            const device = button.getAttribute('data-device');
+            previewArea.className = 'preview-area';
+            previewArea.classList.add(`device-${device}`);
+            
+            // Update preview area width based on device
+            if (device === 'desktop') {
+                previewArea.style.maxWidth = '100%';
+            } else if (device === 'tablet') {
+                previewArea.style.maxWidth = '768px';
+            } else { // mobile
+                previewArea.style.maxWidth = '375px';
+            }
+        });
+    });
+
+    // Trail Effect Toggle
+    const trailEffect = document.getElementById('trailEffect');
+    const trailOptions = document.getElementById('trailOptions');
+    
+    trailEffect.addEventListener('change', () => {
+        if (trailEffect.checked) {
+            trailOptions.style.display = 'block';
+            // Initialize trail effect
+            initTrailEffect();
+        } else {
+            trailOptions.style.display = 'none';
+            // Remove trail effect
+            removeTrailEffect();
+        }
+    });
+    
+    // Trail Effect Implementation
+    let trailElements = [];
+    const trailLength = 10; // Number of trail elements
+    
+    function initTrailEffect() {
+        // Create trail elements
+        for (let i = 0; i < trailLength; i++) {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.position = 'fixed';
+            trail.style.width = '10px';
+            trail.style.height = '10px';
+            trail.style.borderRadius = '50%';
+            trail.style.backgroundColor = document.getElementById('trailColor').value;
+            trail.style.pointerEvents = 'none';
+            trail.style.opacity = '0';
+            trail.style.transform = 'translate(-50%, -50%)';
+            trail.style.transition = 'opacity 0.2s, transform 0.1s';
+            document.body.appendChild(trail);
+            trailElements.push(trail);
+        }
+        
+        // Add mousemove event listener
+        document.addEventListener('mousemove', updateTrail);
+    }
+    
+    function updateTrail(e) {
+        const x = e.clientX;
+        const y = e.clientY;
+        
+        trailElements.forEach((trail, index) => {
+            setTimeout(() => {
+                trail.style.left = `${x}px`;
+                trail.style.top = `${y}px`;
+                trail.style.opacity = '0.5';
+                
+                // Fade out effect
+                setTimeout(() => {
+                    trail.style.opacity = '0';
+                }, 100);
+            }, index * 30); // Stagger the movement of trail elements
+        });
+    }
+    
+    function removeTrailEffect() {
+        // Remove event listener
+        document.removeEventListener('mousemove', updateTrail);
+        
+        // Remove trail elements
+        trailElements.forEach(trail => {
+            if (trail.parentNode) {
+                trail.parentNode.removeChild(trail);
+            }
+        });
+        trailElements = [];
+    }
+    
+    // Effect Toggle Handlers
+    const effectCheckboxes = document.querySelectorAll('.effect-card input[type="checkbox"]');
+    effectCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', (e) => {
+            const effectCard = e.target.closest('.effect-card');
+            const effectOptions = effectCard.querySelector('.effect-options');
+            
+            if (e.target.checked) {
+                effectCard.classList.add('active');
+                if (effectOptions) effectOptions.style.display = 'block';
+                
+                // Initialize specific effect
+                const effectId = e.target.id;
+                if (effectId === 'trailEffect') {
+                    initTrailEffect();
+                } else if (effectId === 'pulseEffect') {
+                    initPulseEffect();
+                } else if (effectId === 'glowEffect') {
+                    initGlowEffect();
+                } else if (effectId === 'particleEffect') {
+                    initParticleEffect();
+                } else if (effectId === 'rippleEffect') {
+                    initRippleEffect();
+                } else if (effectId === 'sparkleEffect') {
+                    initSparkleEffect();
+                } else if (effectId === 'magneticEffect') {
+                    initMagneticEffect();
+                } else if (effectId === 'textRevealEffect') {
+                    initTextRevealEffect();
+                } else if (effectId === 'gravityWellEffect') {
+                    initGravityWellEffect();
+                } else if (effectId === 'haloEffect') {
+                    initHaloEffect();
+                } else if (effectId === 'laserEffect') {
+                    initLaserEffect();
+                }
+            } else {
+                effectCard.classList.remove('active');
+                if (effectOptions) effectOptions.style.display = 'none';
+                
+                // Remove specific effect
+                const effectId = e.target.id;
+                if (effectId === 'trailEffect') {
+                    removeTrailEffect();
+                } else if (effectId === 'pulseEffect') {
+                    removePulseEffect();
+                } else if (effectId === 'glowEffect') {
+                    removeGlowEffect();
+                } else if (effectId === 'particleEffect') {
+                    removeParticleEffect();
+                } else if (effectId === 'rippleEffect') {
+                    removeRippleEffect();
+                } else if (effectId === 'sparkleEffect') {
+                    removeSparkleEffect();
+                } else if (effectId === 'magneticEffect') {
+                    removeMagneticEffect();
+                } else if (effectId === 'textRevealEffect') {
+                    removeTextRevealEffect();
+                } else if (effectId === 'gravityWellEffect') {
+                    removeGravityWellEffect();
+                } else if (effectId === 'haloEffect') {
+                    removeHaloEffect();
+                } else if (effectId === 'laserEffect') {
+                    removeLaserEffect();
+                }
+            }
+        });
+    });
+
+    // Initialize effect options toggle
+    document.querySelectorAll('.effect-header').forEach(header => {
+        header.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'INPUT') {
+                const checkbox = header.querySelector('input[type="checkbox"]');
+                if (checkbox) {
+                    checkbox.checked = !checkbox.checked;
+                    const event = new Event('change');
+                    checkbox.dispatchEvent(event);
+                }
+            }
+        });
+    });
+
+    // Update trail color when changed
+    const trailColor = document.getElementById('trailColor');
+    if (trailColor) {
+        trailColor.addEventListener('input', (e) => {
+            if (trailElements) {
+                trailElements.forEach(trail => {
+                    trail.style.backgroundColor = e.target.value;
+                });
+            }
+        });
+    }
+    
+    // Apply Globally Button
+    const applyGloballyBtn = document.getElementById('applyGlobally');
+    applyGloballyBtn.addEventListener('click', () => {
+        // Show success message
+        const message = document.createElement('div');
+        message.textContent = 'Cursor styles applied globally!';
+        message.style.position = 'fixed';
+        message.style.bottom = '20px';
+        message.style.left = '50%';
+        message.style.transform = 'translateX(-50%)';
+        message.style.backgroundColor = 'var(--accent)';
+        message.style.color = 'white';
+        message.style.padding = '10px 20px';
+        message.style.borderRadius = '20px';
+        message.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+        message.style.zIndex = '1000';
+        message.style.animation = 'fadeInOut 2s forwards';
+        
+        // Add animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInOut {
+                0% { opacity: 0; transform: translate(-50%, 20px); }
+                10% { opacity: 1; transform: translate(-50%, 0); }
+                90% { opacity: 1; transform: translate(-50%, 0); }
+                100% { opacity: 0; transform: translate(-50%, -20px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        document.body.appendChild(message);
+        
+        // Remove message after animation
+        setTimeout(() => {
+            message.remove();
+            style.remove();
+        }, 2000);
+    });
+    
+    // Reset Button
+    const resetBtn = document.getElementById('resetAll');
+    resetBtn.addEventListener('click', () => {
+        // Reset cursor type
+        cursorOptions[0].click(); // Default cursor
+        
+        // Reset color
+        colorOptions[0].click(); // Default color
+        
+        // Reset size
+        cursorSizeSlider.value = 24;
+        updateCursorStyle();
+        
+        // Reset effects
+        trailEffect.checked = false;
+        trailOptions.style.display = 'none';
+        removeTrailEffect();
+        
+        // Reset tabs
+        tabs[0].click();
+        
+        // Reset device preview
+        deviceButtons[0].click();
+    });
+    
+    // Initialize first tab as active
+    if (tabs.length > 0) {
+        tabs[0].click();
+    }
+    
+    // Initialize first device button as active
+    if (deviceButtons.length > 0) {
+        deviceButtons[0].click();
+    }
+    
+    // CSS Modal
+    const cssModal = document.createElement('div');
+    cssModal.className = 'css-modal';
+    cssModal.innerHTML = `
+        <div class="css-modal-content">
+            <button class="modal-close" aria-label="Close">&times;</button>
+            <h3>CSS Code</h3>
+            <div class="css-code" id="cssCode"></div>
+            <button class="copy-css-button">
+                <i class="fas fa-copy"></i> Copy CSS
+            </button>
+        </div>
+    `;
+    document.body.appendChild(cssModal);
+    
+    // Modal functionality
+    const modal = document.querySelector('.css-modal');
+    const closeButton = modal.querySelector('.modal-close');
+    const copyButton = modal.querySelector('.copy-css-button');
+    const cssCodeElement = document.getElementById('cssCode');
+    
+    // Function to show modal with CSS code
+    window.showCssModal = function(css) {
+        cssCodeElement.textContent = css;
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+    };
+    
+    // Close modal
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = ''; // Re-enable scrolling
+    }
+    
+    // Event listeners
+    closeButton.addEventListener('click', closeModal);
+    copyButton.addEventListener('click', () => {
+        navigator.clipboard.writeText(cssCodeElement.textContent)
+            .then(() => {
+                const originalText = copyButton.innerHTML;
+                copyButton.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    copyButton.innerHTML = originalText;
+                }, 2000);
+            })
+            .catch(err => {
+                console.error('Failed to copy CSS: ', err);
+            });
+    });
+    
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'flex') {
+            closeModal();
+        }
+    });
+    
+    // CSS Generation Functions
+    function showTrailCss() {
+        const length = document.getElementById('trailLength').value;
+        const color = document.getElementById('trailColor').value;
+        const css = `/* Trail Effect */
+.trail {
+    position: absolute;
+    width: ${length}px;
+    height: ${length}px;
+    background-color: ${color};
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease-out;
+    z-index: 9999;
+    opacity: 0.7;
+}`;
+        showCssModal(css);
+    }
+    
+    function showGlowCss() {
+        const size = document.getElementById('glowSize').value;
+        const color = document.getElementById('glowColor').value;
+        const css = `/* Glow Effect */
+.glow-effect {
+    position: absolute;
+    width: ${size}px;
+    height: ${size}px;
+    background: radial-gradient(circle, ${color} 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    filter: blur(5px);
+}`;
+        showCssModal(css);
+    }
+    
+    function showParticleCss() {
+        const color = document.getElementById('particleColor').value;
+        const css = `/* Particle Effect */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: ${color};
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+    transition: all 1s ease-out;
+    z-index: 9999;
+}`;
+        showCssModal(css);
+    }
+    
+    function showRippleCss() {
+        const size = document.getElementById('rippleSize').value;
+        const color = document.getElementById('rippleColor').value;
+        const css = `/* Ripple Effect */
+.ripple {
+    position: absolute;
+    width: ${size}px;
+    height: ${size}px;
+    border: 2px solid ${color};
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.7;
+    animation: ripple-animation 1s ease-out;
+    z-index: 9998;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}`;
+        showCssModal(css);
+    }
+    
+    function showSparkleCss() {
+        const intensity = document.getElementById('sparkleIntensity').value;
+        const css = `/* Sparkle Effect */
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    filter: blur(1px);
+    opacity: 0;
+    animation: sparkle-animation 0.5s ease-out;
+    z-index: 9999;
+}
+
+@keyframes sparkle-animation {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    50% { transform: translate(-50%, -50%) scale(${intensity * 0.3}); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+}`;
+        showCssModal(css);
+    }
+    
+    function showMagneticCss() {
+        const strength = document.getElementById('magneticStrength').value;
+        const css = `/* Magnetic Effect (Requires JavaScript) */
+.magnetic-element {
+    transition: transform 0.3s ease-out;
+    display: inline-block;
+}
+
+/* The magnetic effect is primarily controlled by JavaScript */
+/* This is a basic implementation - adjust based on your needs */`;
+        showCssModal(css);
+    }
+    
+    function showTextRevealCss() {
+        const text = document.getElementById('revealText').value || '★';
+        const size = document.getElementById('textSize').value;
+        const css = `/* Text Reveal Effect */
+.text-reveal {
+    position: absolute;
+    font-size: ${size}px;
+    color: #4f46e5;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 9999;
+    white-space: nowrap;
+}
+
+.text-reveal.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(-30px);
+}`;
+        showCssModal(css);
+    }
+    
+    function showGravityWellCss() {
+        const strength = document.getElementById('gravityStrength').value;
+        const distance = document.getElementById('gravityDistance').value;
+        const css = `/* Gravity Well Effect (Requires JavaScript) */
+.gravity-well {
+    position: absolute;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* The gravity effect is primarily controlled by JavaScript */
+/* This is a basic implementation - adjust based on your needs */`;
+        showCssModal(css);
+    }
+    
+    function showHaloCss() {
+        const size = document.getElementById('haloSize').value;
+        const color = document.getElementById('haloColor').value;
+        const css = `/* Halo Effect */
+.halo {
+    position: absolute;
+    width: ${size}px;
+    height: ${size}px;
+    border: 2px solid ${color};
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+    animation: halo-pulse 2s infinite ease-in-out;
+    z-index: 9997;
+}
+
+@keyframes halo-pulse {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.3; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+}`;
+        showCssModal(css);
+    }
+    
+    function showPulseCss() {
+        const speed = document.getElementById('pulseSpeed').value;
+        const size = document.getElementById('pulseSize').value;
+        const css = `/* Pulse Effect */
+.pulse {
+    position: absolute;
+    width: ${size}px;
+    height: ${size}px;
+    background-color: rgba(79, 70, 229, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    animation: pulse-animation ${speed}s infinite ease-out;
+    z-index: 9998;
+}
+
+@keyframes pulse-animation {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+}`;
+        showCssModal(css);
+    }
+    
+    function showLaserCss() {
+        const color = document.getElementById('laserColor').value;
+        const length = document.getElementById('laserLength').value;
+        const css = `/* Laser Pointer Effect */
+.laser {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, ${color} 0%, transparent 100%);
+    pointer-events: none;
+    transform-origin: left center;
+    z-index: 9999;
+    width: ${length}px;
+}
+
+.laser::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: ${color};
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px ${color};
+}`;
+        showCssModal(css);
+    }
+</script>
+</body>
+</html>
+</html>
+        
+        // Reset device preview
+        deviceButtons[0].click();
+    });
+    
+    // Initialize first tab as active
+    if (tabs.length > 0) {
+        tabs[0].click();
+    }
+    
+    // Initialize first device button as active
+    if (deviceButtons.length > 0) {
+        deviceButtons[0].click();
+    }
+</script>
+</body>
+</html>
